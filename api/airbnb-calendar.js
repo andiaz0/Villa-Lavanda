@@ -7,10 +7,10 @@ module.exports = async function handler(request, response) {
     return;
   }
 
-  const feedUrl = request.query?.url;
+  const feedUrl = process.env.AIRBNB_ICS_URL;
 
   if (!feedUrl || typeof feedUrl !== "string") {
-    response.status(400).json({ error: "Missing Airbnb calendar URL." });
+    response.status(503).json({ error: "Airbnb calendar sync is not configured." });
     return;
   }
 

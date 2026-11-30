@@ -13,8 +13,7 @@ const villaConfig = {
   mapZoom: 16,
   availabilityStartMonth: "2026-12",
   airbnbCalendarSync: true,
-  airbnbCalendarIcsUrl: "https://www.airbnb.com/calendar/ical/1714050000210595231.ics?t=aae374db75f44c109b9c5461c1c00989",
-  airbnbCalendarProxyUrl: "/api/airbnb-calendar?url=",
+  airbnbCalendarProxyUrl: "/api/airbnb-calendar",
   availabilityDates: {},
   galleryCategories: [
     {
@@ -30,11 +29,6 @@ const villaConfig = {
           type: "image",
           src: "assets/images/villa-exterior-day.jpeg",
           alt: "Villa Lavanda exterior in daylight"
-        },
-        {
-          type: "image",
-          src: "assets/images/villa-aerial-evening.jpeg",
-          alt: "Evening aerial view of Villa Lavanda, the pool, and gardens"
         },
         {
           type: "image",
@@ -66,26 +60,6 @@ const villaConfig = {
           type: "image",
           src: "assets/images/pool-night-detail.jpeg",
           alt: "Pool detail at night with warm lighting"
-        },
-        {
-          type: "image",
-          src: "assets/images/hot-tub-day-valley.jpeg",
-          alt: "Outdoor hot tub overlooking the valley in daylight"
-        },
-        {
-          type: "image",
-          src: "assets/images/hot-tub-exterior-day.jpeg",
-          alt: "Hot tub beside the villa in daylight"
-        },
-        {
-          type: "image",
-          src: "assets/images/hot-tub-evening-purple.jpeg",
-          alt: "Hot tub glowing purple at night with valley views"
-        },
-        {
-          type: "image",
-          src: "assets/images/hot-tub-evening-green.jpeg",
-          alt: "Hot tub glowing green at night"
         }
       ]
     },
@@ -139,11 +113,6 @@ const villaConfig = {
           type: "image",
           src: "assets/images/living-room.jpeg",
           alt: "Living room at Villa Lavanda"
-        },
-        {
-          type: "image",
-          src: "assets/images/fireplace-lounge.jpeg",
-          alt: "Warm fireplace and lounge chair at Villa Lavanda"
         }
       ]
     },
@@ -207,7 +176,7 @@ const villaConfig = {
   ]
 };
 
-const translations = {
+const inlineTranslations = {
   sq: {
     "skip": "Kalo te përmbajtja",
     "nav.stay": "Qëndrimi",
@@ -230,16 +199,16 @@ const translations = {
     "booking.airbnb.copy": "Përdor këtë buton nëse preferon vlerësimet, mesazhet dhe pagesën e sigurt në Airbnb.",
     "booking.airbnb.button": "Hap Airbnb",
     "booking.direct.label": "Kërkesë direkte",
-    "booking.direct.title": "Kërko qëndrim direkt",
-    "booking.direct.copy": "Dërgo datat dhe detajet e mysafirëve. Qëndrimi konfirmohet vetëm pasi hosti të miratojë disponueshmërinë dhe çmimin.",
+    "booking.direct.title": "Pyet para rezervimit",
+    "booking.direct.copy": "Ideale për qëndrime më të gjata, kërkesa speciale dhe pyetje rreth vilës.",
     "booking.direct.button": "Dërgo kërkesë",
     "availability.eyebrow": "Disponueshmëria",
-    "availability.title": "Kontrollo datat dhe kërko qëndrimin.",
-    "availability.copy": "Kalendari është udhëzues. Dërgo kërkesë për datat e tua dhe hosti do të konfirmojë disponueshmërinë dhe çmimin final para konfirmimit të qëndrimit.",
+    "availability.title": "Shiko datat e lira para se të zgjedhësh ku të rezervosh.",
+    "availability.copy": "Ky kalendar u jep mysafirëve një pamje të qartë të datave të lira dhe të rezervuara. Çmimi dhe konfirmimi final bëhen përmes Airbnb ose direkt me hostin.",
     "availability.minimum": "Qëndrimi minimal",
     "availability.minimum.value": "1 natë",
     "availability.updated": "Kalendari",
-    "availability.verify": "Kërko këto data",
+    "availability.verify": "Kontrollo në Airbnb",
     "calendar.title": "Disponueshmëria",
     "calendar.syncing": "Duke kontrolluar kalendarin e Airbnb...",
     "calendar.synced": "Kalendari i Airbnb u sinkronizua.",
@@ -264,7 +233,7 @@ const translations = {
     "gallery.eyebrow": "Galeria",
     "gallery.title": "Çdo gjë që mysafirët duhet ta shohin para qëndrimit.",
     "gallery.exterior": "Pamje të jashtme",
-    "gallery.pool": "Pishina dhe xhakuzi",
+    "gallery.pool": "Pishina",
     "gallery.terrace": "Terrasa dhe qëndrimi jashtë",
     "gallery.bedrooms": "Dhomat e gjumit",
     "gallery.living": "Salloni",
@@ -328,22 +297,19 @@ const translations = {
     "policy.cancel.title": "Anulimi",
     "policy.cancel.copy": "Mysafirët mund të anulojnë deri në 14 ditë para ardhjes.",
     "policy.availability.title": "Disponueshmëria",
-    "policy.availability.copy": "Datat në kalendar janë udhëzuese. Konfirmo disponueshmërinë dhe çmimin me hostin para konfirmimit.",
+    "policy.availability.copy": "Datat në kalendar janë udhëzuese. Konfirmo datat live para pranimit të pagesës.",
     "contact.eyebrow": "Kontakt",
-    "contact.title": "Kërko të rezervosh Villa Lavanda.",
-    "contact.copy": "Dërgo datat e dëshiruara dhe detajet e grupit në WhatsApp. Hosti do të kontrollojë disponueshmërinë dhe do të konfirmojë çmimin total. Pagesa online nuk pranohet; pagesa bëhet në vilë.",
+    "contact.title": "Pyetjet direkte, pa komplikime.",
+    "contact.copy": "Mysafirët mund të dërgojnë datat dhe numrin e personave me email, WhatsApp ose telefon. Për disponueshmëri dhe çmim final, përdor Airbnb ose konfirmim direkt me hostin.",
     "contact.call": "Telefono hostin",
     "contact.whatsapp": "WhatsApp",
     "contact.email": "Email",
-    "form.name": "Emri yt",
     "form.arrival": "Ardhja",
     "form.departure": "Largimi",
     "form.guests": "Mysafirë",
     "form.message": "Mesazhi",
     "form.message.placeholder": "Trego çfarë të duhet për qëndrimin.",
-    "form.submit": "Dërgo kërkesën në WhatsApp",
-    "form.note": "Kjo është kërkesë për rezervim, jo konfirmim. WhatsApp do të hapet me mesazhin gati për dërgim.",
-    "form.date.order": "Data e largimit duhet të jetë pas datës së ardhjes.",
+    "form.submit": "Dërgo në WhatsApp",
     "footer.copy": "Akomodim elegant në vilë private.",
     "lightbox.close": "Mbyll fotografinë"
   },
@@ -369,16 +335,16 @@ const translations = {
     "booking.airbnb.copy": "Користи го ова копче ако сакаш Airbnb рецензии, пораки и сигурна наплата.",
     "booking.airbnb.button": "Отвори Airbnb",
     "booking.direct.label": "Директно барање",
-    "booking.direct.title": "Побарај директна резервација",
-    "booking.direct.copy": "Испрати ги датумите и деталите за гостите. Престојот е потврден само откако домаќинот ќе ја одобри достапноста и цената.",
+    "booking.direct.title": "Прашај пред резервација",
+    "booking.direct.copy": "Идеално за подолг престој, посебни барања и прашања за вилата.",
     "booking.direct.button": "Испрати барање",
     "availability.eyebrow": "Достапност",
-    "availability.title": "Провери датуми и побарај престој.",
-    "availability.copy": "Календарот е информативен. Испрати барање за твоите датуми, а домаќинот ќе ја потврди достапноста и конечната цена пред престојот да биде потврден.",
+    "availability.title": "Погледни слободни датуми пред да избереш каде да резервираш.",
+    "availability.copy": "Овој календар им дава јасен преглед на гостите за слободни и резервирани датуми. Финалната цена и потврда се преку Airbnb или директно со домаќинот.",
     "availability.minimum": "Минимален престој",
     "availability.minimum.value": "1 ноќ",
     "availability.updated": "Календар",
-    "availability.verify": "Побарај ги овие датуми",
+    "availability.verify": "Провери на Airbnb",
     "calendar.title": "Достапност",
     "calendar.syncing": "Се проверува Airbnb календарот...",
     "calendar.synced": "Airbnb календарот е синхронизиран.",
@@ -403,7 +369,7 @@ const translations = {
     "gallery.eyebrow": "Галерија",
     "gallery.title": "Сè што гостите треба да го видат пред престојот.",
     "gallery.exterior": "Надворешност и погледи",
-    "gallery.pool": "Базен и џакузи",
+    "gallery.pool": "Базен",
     "gallery.terrace": "Тераса и надворешен престој",
     "gallery.bedrooms": "Спални",
     "gallery.living": "Дневна соба",
@@ -467,22 +433,19 @@ const translations = {
     "policy.cancel.title": "Откажување",
     "policy.cancel.copy": "Гостите можат да откажат до 14 дена пред пристигнување.",
     "policy.availability.title": "Достапност",
-    "policy.availability.copy": "Датумите во календарот се информативни. Потврди ги достапноста и цената со домаќинот пред потврда.",
+    "policy.availability.copy": "Датумите во календарот се водич. Потврдете ги живите датуми пред наплата.",
     "contact.eyebrow": "Контакт",
-    "contact.title": "Побарај резервација во Villa Lavanda.",
-    "contact.copy": "Испрати ги посакуваните датуми и деталите за групата преку WhatsApp. Домаќинот ќе ја провери достапноста и ќе ја потврди вкупната цена. Нема онлајн наплата; плаќањето се договара во вилата.",
+    "contact.title": "Директни прашања без компликации.",
+    "contact.copy": "Гостите можат да испратат датуми и број на лица преку email, WhatsApp или телефон. За финална достапност и цена, користете Airbnb или директна потврда од домаќинот.",
     "contact.call": "Јави се на домаќинот",
     "contact.whatsapp": "WhatsApp",
     "contact.email": "Email",
-    "form.name": "Твоето име",
     "form.arrival": "Пристигнување",
     "form.departure": "Заминување",
     "form.guests": "Гости",
     "form.message": "Порака",
     "form.message.placeholder": "Кажете што ви треба за престојот.",
-    "form.submit": "Испрати барање на WhatsApp",
-    "form.note": "Ова е барање за резервација, не потврда. WhatsApp ќе се отвори со подготвена порака.",
-    "form.date.order": "Датумот на заминување мора да биде по датумот на пристигнување.",
+    "form.submit": "Испрати на WhatsApp",
     "footer.copy": "Елегантно сместување во приватна вила.",
     "lightbox.close": "Затвори фотографија"
   },
@@ -508,16 +471,16 @@ const translations = {
     "booking.airbnb.copy": "Use this button for guests who prefer Airbnb reviews, messaging, and secure checkout.",
     "booking.airbnb.button": "Open Airbnb",
     "booking.direct.label": "Direct inquiry",
-    "booking.direct.title": "Request a stay directly",
-    "booking.direct.copy": "Send your dates and guest details. Your stay is confirmed only after the host approves availability and price.",
+    "booking.direct.title": "Ask before booking",
+    "booking.direct.copy": "Perfect for longer stays, special requests, and questions about the villa.",
     "booking.direct.button": "Send inquiry",
     "availability.eyebrow": "Availability",
-    "availability.title": "Check dates, then request your stay.",
-    "availability.copy": "The calendar is a guide. Send a booking request for your dates, and the host will confirm availability and the final price before your stay is confirmed.",
+    "availability.title": "See open dates before choosing where to book.",
+    "availability.copy": "This calendar gives guests a clear first look at available and booked dates. Final pricing and confirmation should still happen through Airbnb or direct host approval.",
     "availability.minimum": "Minimum stay",
     "availability.minimum.value": "1 night",
     "availability.updated": "Calendar",
-    "availability.verify": "Request these dates",
+    "availability.verify": "Verify on Airbnb",
     "calendar.title": "Availability",
     "calendar.syncing": "Checking Airbnb calendar...",
     "calendar.synced": "Live Airbnb calendar synced.",
@@ -542,7 +505,7 @@ const translations = {
     "gallery.eyebrow": "Gallery",
     "gallery.title": "Everything guests need to imagine the stay.",
     "gallery.exterior": "Exterior & Views",
-    "gallery.pool": "Pool & Hot Tub",
+    "gallery.pool": "Pool",
     "gallery.terrace": "Terrace & Outdoor Living",
     "gallery.bedrooms": "Bedrooms",
     "gallery.living": "Living Room",
@@ -606,26 +569,97 @@ const translations = {
     "policy.cancel.title": "Cancellation",
     "policy.cancel.copy": "Guests can cancel up to 14 days before arrival.",
     "policy.availability.title": "Availability",
-    "policy.availability.copy": "Calendar dates are a guide. Confirm availability and price with the host before the stay is confirmed.",
+    "policy.availability.copy": "Calendar dates are a guide. Confirm live dates before accepting payment.",
     "contact.eyebrow": "Contact",
-    "contact.title": "Request a stay at Villa Lavanda.",
-    "contact.copy": "Send your preferred dates and group details on WhatsApp. The host will check availability and confirm the total price. No online payment is taken; payment is arranged at the villa.",
+    "contact.title": "Make direct questions effortless.",
+    "contact.copy": "Guests can send dates and group size by email, WhatsApp, or phone. For final availability and pricing, use Airbnb or direct host confirmation.",
     "contact.call": "Call host",
     "contact.whatsapp": "WhatsApp",
     "contact.email": "Email",
-    "form.name": "Your name",
     "form.arrival": "Arrival",
     "form.departure": "Departure",
     "form.guests": "Guests",
     "form.message": "Message",
     "form.message.placeholder": "Tell us what you need for your stay.",
-    "form.submit": "Send booking request on WhatsApp",
-    "form.note": "This is a booking request, not a confirmed reservation. WhatsApp will open with your message ready to send.",
-    "form.date.order": "Departure must be after arrival.",
+    "form.submit": "Send on WhatsApp",
     "footer.copy": "Elegant private villa accommodation.",
     "lightbox.close": "Close image"
   }
 };
+
+const bookingFormTranslations = {
+  en: {
+    "form.firstName": "First name",
+    "form.lastName": "Last name",
+    "form.email": "Email",
+    "form.phone": "Phone",
+    "form.bookingSubmit": "Send booking request",
+    "form.sending": "Sending your booking request...",
+    "form.success": "Your booking request was received. Reference:",
+    "form.error": "We could not send your request. Please try again.",
+    "form.date.order": "Departure must be after arrival."
+  },
+  sq: {
+    "form.firstName": "Emri",
+    "form.lastName": "Mbiemri",
+    "form.email": "Email",
+    "form.phone": "Telefoni",
+    "form.bookingSubmit": "Dërgo kërkesën për rezervim",
+    "form.sending": "Po dërgojmë kërkesën tuaj...",
+    "form.success": "Kërkesa juaj u pranua. Referenca:",
+    "form.error": "Nuk mund ta dërgonim kërkesën. Ju lutemi provoni përsëri.",
+    "form.date.order": "Largimi duhet të jetë pas ardhjes."
+  },
+  mk: {
+    "form.firstName": "Име",
+    "form.lastName": "Презиме",
+    "form.email": "Е-пошта",
+    "form.phone": "Телефон",
+    "form.bookingSubmit": "Испрати барање за резервација",
+    "form.sending": "Вашето барање се испраќа...",
+    "form.success": "Вашето барање е примено. Референца:",
+    "form.error": "Не успеавме да го испратиме барањето. Обидете се повторно.",
+    "form.date.order": "Заминувањето мора да биде по пристигнувањето."
+  }
+};
+
+Object.entries(bookingFormTranslations).forEach(([language, messages]) => {
+  Object.assign(inlineTranslations[language], messages);
+});
+
+const offerTranslations = {
+  en: {
+    "offer.bar": "Private celebrations and weekend escapes from €350.",
+    "offer.barCta": "Ask about dates",
+    "offer.badge": "Limited villa offer · events from €350",
+    "offer.title": "Make your special moments unforgettable.",
+    "offer.copy": "Celebrate birthdays, bride-to-be parties, romantic stays, and quiet weekend escapes at Villa Lavanda.",
+    "offer.cta": "Ask about this offer",
+    "offer.share": "Share"
+  },
+  sq: {
+    "offer.bar": "Festime private dhe arratisje fundjave nga €350.",
+    "offer.barCta": "Pyet për datat",
+    "offer.badge": "Ofertë e kufizuar · evente nga €350",
+    "offer.title": "Bëji momentet e tua të veçanta të paharrueshme.",
+    "offer.copy": "Festo ditëlindje, festa bride-to-be, qëndrime romantike dhe fundjava të qeta në Villa Lavanda.",
+    "offer.cta": "Pyet për këtë ofertë",
+    "offer.share": "Shpërndaje"
+  },
+  mk: {
+    "offer.bar": "Приватни прослави и викенд одмори од €350.",
+    "offer.barCta": "Прашај за датуми",
+    "offer.badge": "Ограничена понуда · настани од €350",
+    "offer.title": "Направете ги вашите посебни моменти незаборавни.",
+    "offer.copy": "Прославете родендени, bride-to-be забави, романтични престои и мирни викенд одмори во Villa Lavanda.",
+    "offer.cta": "Прашај за оваа понуда",
+    "offer.share": "Сподели"
+  }
+};
+
+Object.entries(offerTranslations).forEach(([language, messages]) => {
+  Object.assign(inlineTranslations[language], messages);
+});
 
 const weekDayLabels = {
   sq: ["Hën", "Mar", "Mër", "Enj", "Pre", "Sht", "Die"],
@@ -645,7 +679,21 @@ let calendarUpdatedKey = "calendar.updated.airbnb";
 let calendarSyncMessageKey = "calendar.syncing";
 let calendarSyncMessageState = "";
 
+let translations = inlineTranslations;
 const t = (key) => translations[currentLanguage]?.[key] || translations.en[key] || key;
+
+const loadTranslations = async () => {
+  if (window.location.protocol === "file:") return;
+  const languages = ["en", "sq", "mk"];
+  await Promise.all(languages.map(async (language) => {
+    try {
+      const response = await fetch(`locales/${language}.json`, { cache: "no-store" });
+      if (response.ok) translations[language] = { ...translations[language], ...(await response.json()) };
+    } catch {
+      // The inline catalog remains available for local file previews.
+    }
+  }));
+};
 
 const setText = (selector, key, all = false) => {
   const elements = all ? document.querySelectorAll(selector) : [document.querySelector(selector)];
@@ -794,13 +842,11 @@ const staticTextBindings = [
   [".contact-lines a:nth-child(1)", "contact.call"],
   [".contact-lines a:nth-child(2)", "contact.whatsapp"],
   [".contact-lines a:nth-child(3)", "contact.email"],
-  [".inquiry-form label:nth-child(1)", "form.name", "label"],
-  [".inquiry-form label:nth-child(2)", "form.arrival", "label"],
-  [".inquiry-form label:nth-child(3)", "form.departure", "label"],
-  [".inquiry-form label:nth-child(4)", "form.guests", "label"],
-  [".inquiry-form label:nth-child(5)", "form.message", "label"],
-  [".inquiry-form button", "form.submit"],
-  [".inquiry-form-note", "form.note"],
+  [".inquiry-form label:nth-child(5) span", "form.arrival"],
+  [".inquiry-form label:nth-child(6) span", "form.departure"],
+  [".inquiry-form label:nth-child(7) span", "form.guests"],
+  [".inquiry-form label:nth-child(8) span", "form.message"],
+  [".inquiry-form button", "form.bookingSubmit"],
   [".site-footer p", "footer.copy"]
 ];
 
@@ -822,6 +868,9 @@ const applyStaticTranslations = () => {
   setPlaceholder(".review-form textarea[name='review']", "reviews.review.placeholder");
   setPlaceholder(".inquiry-form textarea[name='message']", "form.message.placeholder");
   setAriaLabel("[data-lightbox-close]", "lightbox.close");
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
 
   document.querySelectorAll(".calendar-weekdays span").forEach((element, index) => {
     element.textContent = weekDayLabels[currentLanguage][index];
@@ -931,18 +980,7 @@ const getInitialCalendarMonth = () => {
 let activeCalendarMonth = getInitialCalendarMonth();
 
 const getCalendarFeedUrls = () => {
-  if (!villaConfig.airbnbCalendarIcsUrl) {
-    return [];
-  }
-
-  if (villaConfig.airbnbCalendarProxyUrl) {
-    return [
-      `${villaConfig.airbnbCalendarProxyUrl}${encodeURIComponent(villaConfig.airbnbCalendarIcsUrl)}`,
-      villaConfig.airbnbCalendarIcsUrl
-    ];
-  }
-
-  return [villaConfig.airbnbCalendarIcsUrl];
+  return villaConfig.airbnbCalendarProxyUrl ? [villaConfig.airbnbCalendarProxyUrl] : [];
 };
 
 const unfoldIcsLines = (icsText) => {
@@ -1041,7 +1079,7 @@ function setCalendarSyncStatus(key, state = "") {
 }
 
 const syncAirbnbCalendar = async () => {
-  if (!villaConfig.airbnbCalendarSync || !villaConfig.airbnbCalendarIcsUrl) {
+  if (!villaConfig.airbnbCalendarSync || !villaConfig.airbnbCalendarProxyUrl) {
     setCalendarSyncStatus("calendar.manual", "hidden");
     return;
   }
@@ -1105,7 +1143,7 @@ const renderCalendar = () => {
     const listedStatus = availabilityDates[dateKey];
     const isPast = dateKey < todayValue;
     const needsLiveConfirmation =
-      villaConfig.airbnbCalendarSync && villaConfig.airbnbCalendarIcsUrl && calendarSyncState !== "synced";
+      villaConfig.airbnbCalendarSync && villaConfig.airbnbCalendarProxyUrl && calendarSyncState !== "synced";
     const status = isPast ? "booked" : listedStatus || (needsLiveConfirmation ? "check" : "available");
     const dayCell = document.createElement("div");
     const time = document.createElement("time");
@@ -1157,6 +1195,7 @@ const createGalleryMedia = (item) => {
   image.src = item.src;
   image.alt = item.alt || "";
   image.loading = "lazy";
+  image.decoding = "async";
   return image;
 };
 
@@ -1167,6 +1206,8 @@ const renderGallery = () => {
   }
 
   galleryRoot.innerHTML = "";
+
+  let galleryImageIndex = 0;
 
   villaConfig.galleryCategories.forEach((category) => {
     const section = document.createElement("section");
@@ -1191,11 +1232,23 @@ const renderGallery = () => {
       return;
     }
 
-    category.items.forEach((item) => {
+    category.items.forEach((item, itemIndex) => {
       const media = createGalleryMedia(item);
       const figure = document.createElement("figure");
-      figure.className = `gallery-item gallery-item-${item.type || "image"}`;
-      figure.append(media);
+      figure.className = `gallery-item gallery-item-${item.type || "image"}${itemIndex === 0 && item.type !== "video" ? " gallery-item-featured" : ""}`;
+
+      if (item.type === "image") {
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "gallery-image-trigger";
+        trigger.dataset.galleryIndex = String(galleryImageIndex);
+        trigger.setAttribute("aria-label", `Open photo: ${item.alt || "Villa Lavanda"}`);
+        trigger.append(media);
+        figure.append(trigger);
+        galleryImageIndex += 1;
+      } else {
+        figure.append(media);
+      }
       grid.append(figure);
     });
 
@@ -1215,65 +1268,61 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 });
 
 const inquiryForm = document.querySelector("[data-inquiry-form]");
+const inquiryStatus = document.querySelector("[data-inquiry-status]");
 const arrivalInput = inquiryForm?.querySelector("[name='arrival']");
 const departureInput = inquiryForm?.querySelector("[name='departure']");
 
-if (arrivalInput && departureInput) {
-  const updateDepartureConstraint = () => {
-    departureInput.min = arrivalInput.value || todayValue;
-    if (departureInput.value && departureInput.value < departureInput.min) {
-      departureInput.value = "";
-    }
-    departureInput.setCustomValidity(
-      departureInput.value && departureInput.value <= arrivalInput.value ? t("form.date.order") : ""
-    );
-  };
+const updateDepartureConstraint = () => {
+  if (!arrivalInput || !departureInput) return;
+  departureInput.min = arrivalInput.value || todayValue;
+  if (departureInput.value && departureInput.value < departureInput.min) departureInput.value = "";
+  departureInput.setCustomValidity(
+    departureInput.value && departureInput.value <= arrivalInput.value ? t("form.date.order") : ""
+  );
+};
 
-  arrivalInput.addEventListener("change", updateDepartureConstraint);
-  departureInput.addEventListener("change", updateDepartureConstraint);
-}
+arrivalInput?.addEventListener("change", updateDepartureConstraint);
+departureInput?.addEventListener("change", updateDepartureConstraint);
+updateDepartureConstraint();
 
-inquiryForm?.addEventListener("submit", (event) => {
+inquiryForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const formData = new FormData(inquiryForm);
-  const name = String(formData.get("name") || "").trim();
-  const arrival = formData.get("arrival");
-  const departure = formData.get("departure");
-  const guests = formData.get("guests");
-  const message = formData.get("message") || "";
+  updateDepartureConstraint();
+  if (!inquiryForm.reportValidity()) return;
+  const button = inquiryForm.querySelector("button[type='submit']");
+  const payload = {
+    action: "request",
+    first_name: formData.get("first_name"),
+    last_name: formData.get("last_name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    check_in: formData.get("arrival"),
+    check_out: formData.get("departure"),
+    guests: formData.get("guests"),
+    notes: formData.get("message"),
+    language: currentLanguage
+  };
 
-  if (arrivalInput && departureInput) {
-    departureInput.setCustomValidity(
-      departure && departure <= arrival ? t("form.date.order") : ""
-    );
+  if (inquiryStatus) inquiryStatus.textContent = t("form.sending");
+  if (button) button.disabled = true;
+
+  try {
+    const response = await fetch("/api/booking?action=request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || t("form.error"));
+    inquiryForm.reset();
+    if (inquiryStatus) inquiryStatus.textContent = `${t("form.success")} ${result.booking_reference}`;
+  } catch (error) {
+    if (inquiryStatus) inquiryStatus.textContent = error.message || t("form.error");
+  } finally {
+    if (button) button.disabled = false;
   }
-  if (!inquiryForm.reportValidity()) {
-    return;
-  }
-
-  const lines = [
-    "Hello Villa Lavanda",
-    "Booking request (not confirmed until approved)",
-    "",
-    `${t("form.name")}: ${name}`,
-    `${t("form.arrival")}: ${arrival}`,
-    `${t("form.departure")}: ${departure}`,
-    `${t("form.guests")}: ${guests}`,
-    "",
-    "Please confirm availability and the final price."
-  ];
-
-  if (message) {
-    lines.push("", message);
-  }
-
-  const whatsappNumber = villaConfig.whatsappHref.replace("https://wa.me/", "");
-  window.open(
-    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`,
-    "_blank",
-    "noopener"
-  );
 });
 
 const reviewForm = document.querySelector("[data-review-form]");
@@ -1282,7 +1331,7 @@ const savedReviewsKey = "villaLavandaDirectReviews";
 
 const starsText = (count) => {
   const n = Math.max(1, Math.min(5, Number(count)));
-  return "*".repeat(n);
+  return "\u2605".repeat(n);
 };
 
 const getSavedReviews = () => {
@@ -1356,14 +1405,49 @@ reviewForm?.addEventListener("submit", (event) => {
 const lightbox = document.querySelector("[data-lightbox]");
 const lightboxImage = document.querySelector("[data-lightbox-image]");
 const lightboxClose = document.querySelector("[data-lightbox-close]");
+const lightboxPrevious = document.querySelector("[data-lightbox-prev]");
+const lightboxNext = document.querySelector("[data-lightbox-next]");
+const lightboxCounter = document.querySelector("[data-lightbox-counter]");
+const lightboxCaption = document.querySelector("[data-lightbox-caption]");
+let activeGalleryImageIndex = -1;
+let lightboxTouchStartX = 0;
 
-const openLightbox = (image) => {
+const getGalleryImages = () => Array.from(document.querySelectorAll("[data-gallery] .gallery-image-trigger img"));
+
+const setLightboxNavigationVisible = (visible) => {
+  [lightboxPrevious, lightboxNext].forEach((button) => {
+    if (button) button.hidden = !visible;
+  });
+};
+
+const updateLightbox = (index) => {
+  const galleryImages = getGalleryImages();
+  if (!galleryImages.length || !lightboxImage) return;
+
+  activeGalleryImageIndex = (index + galleryImages.length) % galleryImages.length;
+  const image = galleryImages[activeGalleryImageIndex];
+  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.alt = image.alt || "Villa Lavanda";
+  if (lightboxCaption) lightboxCaption.textContent = image.alt || "Villa Lavanda";
+  if (lightboxCounter) lightboxCounter.textContent = `${activeGalleryImageIndex + 1} / ${galleryImages.length}`;
+};
+
+const openLightbox = (image, index = -1) => {
   if (!lightbox || !lightboxImage) {
     return;
   }
 
-  lightboxImage.src = image.currentSrc || image.src;
-  lightboxImage.alt = image.alt || "Villa Lavanda";
+  if (index >= 0) {
+    setLightboxNavigationVisible(true);
+    updateLightbox(index);
+  } else {
+    setLightboxNavigationVisible(false);
+    activeGalleryImageIndex = -1;
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt || "Villa Lavanda";
+    if (lightboxCaption) lightboxCaption.textContent = image.alt || "Villa Lavanda";
+    if (lightboxCounter) lightboxCounter.textContent = "";
+  }
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
 };
@@ -1375,8 +1459,57 @@ const closeLightbox = () => {
 
   lightbox.hidden = true;
   lightboxImage.src = "";
+  activeGalleryImageIndex = -1;
+  setLightboxNavigationVisible(false);
   document.body.style.overflow = "";
 };
+
+const announcementBar = document.querySelector("[data-announcement-bar]");
+const announcementClose = document.querySelector("[data-announcement-close]");
+const offerPopup = document.querySelector("[data-offer-popup]");
+const offerDismissedKey = "villaLavandaOfferDismissedAt";
+
+const closeOffer = (persist = true) => {
+  if (!offerPopup) return;
+  offerPopup.hidden = true;
+  document.body.style.overflow = "";
+  if (persist) localStorage.setItem(offerDismissedKey, String(Date.now()));
+};
+
+const showOffer = () => {
+  if (!offerPopup) return;
+  const dismissedAt = Number(localStorage.getItem(offerDismissedKey) || 0);
+  const revisitAfter = 48 * 60 * 60 * 1000;
+  if (dismissedAt && Date.now() - dismissedAt < revisitAfter) return;
+  offerPopup.hidden = false;
+  document.body.style.overflow = "hidden";
+};
+
+announcementClose?.addEventListener("click", () => {
+  announcementBar.hidden = true;
+  localStorage.setItem("villaLavandaAnnouncementDismissed", "true");
+});
+
+if (localStorage.getItem("villaLavandaAnnouncementDismissed") === "true" && announcementBar) {
+  announcementBar.hidden = true;
+}
+
+document.querySelectorAll("[data-offer-close]").forEach((element) => {
+  element.addEventListener("click", () => closeOffer());
+});
+
+document.querySelector("[data-offer-share]")?.addEventListener("click", async () => {
+  const shareData = {
+    title: "Villa Lavanda",
+    text: t("offer.title"),
+    url: window.location.href
+  };
+  if (navigator.share) {
+    await navigator.share(shareData).catch(() => {});
+  } else if (navigator.clipboard) {
+    await navigator.clipboard.writeText(window.location.href);
+  }
+});
 
 document.addEventListener("click", (event) => {
   const image = event.target.closest("img");
@@ -1384,25 +1517,54 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  openLightbox(image);
+  const galleryTrigger = image.closest("[data-gallery-index]");
+  openLightbox(image, galleryTrigger ? Number(galleryTrigger.dataset.galleryIndex) : -1);
 });
 
 lightbox?.addEventListener("click", (event) => {
-  if (event.target === lightbox) {
+  if (event.target === lightbox || event.target.closest("[data-lightbox-close]")) {
     closeLightbox();
   }
 });
 
 lightboxClose?.addEventListener("click", closeLightbox);
+lightboxPrevious?.addEventListener("click", () => updateLightbox(activeGalleryImageIndex - 1));
+lightboxNext?.addEventListener("click", () => updateLightbox(activeGalleryImageIndex + 1));
+
+lightbox?.addEventListener("touchstart", (event) => {
+  lightboxTouchStartX = event.changedTouches[0]?.clientX || 0;
+}, { passive: true });
+
+lightbox?.addEventListener("touchend", (event) => {
+  if (activeGalleryImageIndex < 0) return;
+  const distance = (event.changedTouches[0]?.clientX || 0) - lightboxTouchStartX;
+  if (Math.abs(distance) < 48) return;
+  updateLightbox(activeGalleryImageIndex + (distance > 0 ? -1 : 1));
+}, { passive: true });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && lightbox && !lightbox.hidden) {
     closeLightbox();
   }
+  if (!lightbox?.hidden && activeGalleryImageIndex >= 0 && event.key === "ArrowLeft") {
+    updateLightbox(activeGalleryImageIndex - 1);
+  }
+  if (!lightbox?.hidden && activeGalleryImageIndex >= 0 && event.key === "ArrowRight") {
+    updateLightbox(activeGalleryImageIndex + 1);
+  }
+  if (event.key === "Escape" && offerPopup && !offerPopup.hidden) {
+    closeOffer();
+  }
 });
 
-applyStaticTranslations();
-renderCalendar();
-renderGallery();
-renderSavedReviews();
-syncAirbnbCalendar();
+const initialiseSite = async () => {
+  await loadTranslations();
+  applyStaticTranslations();
+  renderCalendar();
+  renderGallery();
+  renderSavedReviews();
+  syncAirbnbCalendar();
+  window.setTimeout(showOffer, 8500);
+};
+
+initialiseSite();

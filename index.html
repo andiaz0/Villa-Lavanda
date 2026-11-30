@@ -10,7 +10,6 @@
       name="description"
       content="Villa Lavanda është vilë private në Tetovë me pishinë, 2 dhoma gjumi, 2 banjo, terrasë dhe pamje malore. Rezervo në Airbnb ose kontakto hostin direkt."
     />
-  
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Villa Lavanda" />
     <meta name="format-detection" content="telephone=yes" />
@@ -45,7 +44,7 @@
     <meta name="twitter:image" content="https://villalavanda.casa/assets/images/villa-lavanda-og.jpeg" />
     <meta name="twitter:image:alt" content="Villa Lavanda private mountain villa with pool in Tetovo" />
 
-    <meta name="theme-color" content="#2f4034" />
+    <meta name="theme-color" content="#723CD6" />
     <link rel="preload" as="image" href="assets/images/villa-aerial-evening.jpeg" fetchpriority="high" />
     <link rel="icon" type="image/jpeg" href="assets/images/villa-lavanda-icon.jpeg" />
     <link rel="apple-touch-icon" href="assets/images/villa-lavanda-icon.jpeg" />
@@ -132,17 +131,23 @@
       </div>
     </header>
 
+    <aside class="announcement-bar" data-announcement-bar>
+      <p><span>Villa Lavanda</span> <span data-i18n="offer.bar">Private celebrations and weekend escapes from €350.</span></p>
+      <a href="#contact" data-i18n="offer.barCta">Ask about dates</a>
+      <button type="button" data-announcement-close aria-label="Dismiss announcement">&times;</button>
+    </aside>
+
     <main id="main">
       <section class="hero" id="top" aria-label="Villa Lavanda introduction">
         <picture class="hero-media">
           <source
             media="(max-width: 720px)"
-            srcset="assets/images/villa-aerial-evening.jpeg"
+            srcset="assets/images/villa-exterior-day.jpeg"
           />
           <img
-            src="assets/images/villa-aerial-evening.jpeg"
-            alt="Aerial view of Villa Lavanda surrounded by trees at dusk"
-            width="1168"
+            src="assets/images/villa-exterior-day.jpeg"
+            alt="Villa Lavanda exterior and pool in daylight"
+            width="1152"
             height="2048"
             fetchpriority="high"
             decoding="async"
@@ -194,10 +199,10 @@
           <article class="booking-card direct-card">
             <div>
               <span class="booking-label">Direct inquiry</span>
-              <h2>Request a stay directly</h2>
-              <p>Send your dates and guest details. Your stay is confirmed only after the host approves availability and price.</p>
+              <h2>Ask before booking</h2>
+              <p>Perfect for longer stays, special requests, and questions about the villa.</p>
             </div>
-            <a class="button button-dark" href="#contact">Request dates</a>
+            <a class="button button-dark" data-link="email" href="#">Send inquiry</a>
           </article>
         </div>
       </section>
@@ -205,10 +210,10 @@
       <section class="section availability" id="availability" aria-labelledby="availability-title">
         <div class="availability-copy">
           <p class="eyebrow">Availability</p>
-          <h2 id="availability-title">Check dates, then request your stay.</h2>
+          <h2 id="availability-title">See open dates before choosing where to book.</h2>
           <p>
-            The calendar is a guide. Send a booking request for your dates, and the host will confirm
-            availability and the final price before your stay is confirmed.
+            This calendar gives guests a clear first look at available and booked dates. Final
+            pricing and confirmation should still happen through Airbnb or direct host approval.
           </p>
           <div class="availability-meta">
             <div>
@@ -217,12 +222,12 @@
             </div>
             <div>
               <span>Calendar updated</span>
-              <strong data-availability-updated>Airbnb calendar</strong>
+              <strong data-availability-updated>30 June 2026</strong>
             </div>
           </div>
           <div class="availability-actions">
-            <a class="button button-primary" href="#contact">
-              Request these dates
+            <a class="button button-primary" data-link="airbnb" href="#" target="_blank" rel="noopener">
+              Verify on Airbnb
             </a>
           </div>
         </div>
@@ -521,12 +526,9 @@
 
       <section class="section inquiry" id="contact">
         <div class="inquiry-copy">
-          <p class="eyebrow">Booking request</p>
-          <h2>Ask to book Villa Lavanda.</h2>
-          <p>
-            Send your preferred dates and group details on WhatsApp. The host will check availability
-            and confirm the total price with you. No online payment is taken; payment is arranged at the villa.
-          </p>
+          <p class="eyebrow">Contact</p>
+          <h2>Make direct questions effortless.</h2>
+          <p>Send your preferred dates and details. Villa Lavanda will confirm availability and the final booking status by email.</p>
           <div class="contact-lines">
             <a data-link="phone" data-phone-display href="#">Call host</a>
             <a data-link="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
@@ -535,27 +537,39 @@
         </div>
         <form class="inquiry-form" data-inquiry-form>
           <label>
-            Your name
-            <input type="text" name="name" autocomplete="name" required />
+            <span data-i18n="form.firstName">First name</span>
+            <input type="text" name="first_name" autocomplete="given-name" required />
           </label>
           <label>
-            Arrival
+            <span data-i18n="form.lastName">Last name</span>
+            <input type="text" name="last_name" autocomplete="family-name" required />
+          </label>
+          <label>
+            <span data-i18n="form.email">Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            <span data-i18n="form.phone">Phone</span>
+            <input type="tel" name="phone" autocomplete="tel" required />
+          </label>
+          <label>
+            <span data-i18n="form.arrival">Arrival</span>
             <input type="date" name="arrival" required />
           </label>
           <label>
-            Departure
+            <span data-i18n="form.departure">Departure</span>
             <input type="date" name="departure" required />
           </label>
           <label>
-            Guests
+            <span data-i18n="form.guests">Guests</span>
             <input type="number" name="guests" min="1" max="6" value="2" required />
           </label>
           <label>
-            Message
+            <span data-i18n="form.message">Message</span>
             <textarea name="message" rows="4" placeholder="Tell us what you need for your stay."></textarea>
           </label>
-          <button class="button button-primary" type="submit">Send on WhatsApp</button>
-          <p class="inquiry-form-note">This is a booking request, not a confirmed reservation. WhatsApp will open with your message ready to send.</p>
+          <p class="form-status" data-inquiry-status role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Send booking request</button>
         </form>
       </section>
     </main>
@@ -575,9 +589,37 @@
     </footer>
 
     <div class="image-lightbox" data-lightbox hidden>
-      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image">&times;</button>
-      <img data-lightbox-image alt="" />
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Villa photo viewer">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image">&times;</button>
+        <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="Previous photo">&#8249;</button>
+        <figure class="lightbox-figure">
+          <img data-lightbox-image alt="" />
+          <figcaption>
+            <span data-lightbox-caption></span>
+            <span class="lightbox-counter" data-lightbox-counter aria-live="polite"></span>
+          </figcaption>
+        </figure>
+        <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="Next photo">&#8250;</button>
+      </div>
     </div>
+
+    <section class="offer-popup" data-offer-popup hidden aria-labelledby="offer-popup-title" aria-modal="true" role="dialog">
+      <div class="offer-popup-backdrop" data-offer-close></div>
+      <div class="offer-popup-panel">
+        <button class="offer-popup-close" type="button" data-offer-close aria-label="Close offer">&times;</button>
+        <img src="assets/images/villa-pool-day.jpeg" alt="Villa Lavanda private pool" />
+        <div class="offer-popup-content">
+          <span class="offer-badge" data-i18n="offer.badge">Limited villa offer · events from €350</span>
+          <h2 id="offer-popup-title" data-i18n="offer.title">Make your special moments unforgettable.</h2>
+          <p data-i18n="offer.copy">Celebrate birthdays, bride-to-be parties, romantic stays, and quiet weekend escapes at Villa Lavanda.</p>
+          <div class="offer-popup-actions">
+            <a class="button button-primary" href="#contact" data-offer-close data-i18n="offer.cta">Ask about this offer</a>
+            <button class="button button-outline" type="button" data-offer-share data-i18n="offer.share">Share</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

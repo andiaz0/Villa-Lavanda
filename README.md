@@ -1,120 +1,42 @@
-# Villa Lavanda Website
+# Villa Lavanda
 
-This is a static website. Open `index.html` in a browser or upload the whole `VillaLavanda` folder to hosting.
+Villa Lavanda is a multilingual villa website with server-side booking requests, contact messages, Airbnb iCal display, and branded transaction emails.
 
-## Edit the booking links
+## Languages
 
-Open `script.js` and replace these values:
+The public website supports Albanian (default), Macedonian, and English. The language selector stores the visitor's choice and loads its catalog from `locales/sq.json`, `locales/mk.json`, or `locales/en.json`. Inline translations remain only as a fallback for opening the site directly from disk.
 
-- `airbnbUrl`: paste the Airbnb listing URL.
-- `bookingUrl`: paste the Booking.com listing URL.
-- `mapsUrl`: paste the Google Maps share link.
-- `mapEmbedQuery`: use the exact villa name, address, or coordinates.
-- `hostEmail`, `phoneHref`, `phoneDisplay`, `whatsappHref`: replace with real contact details.
+## Booking and contact notifications
 
-## Direct booking requests
+`/api/booking?action=request` stores a booking request in Supabase and sends these notifications through Resend when mail settings are configured:
 
-The website does not take online payments or instantly confirm direct reservations. Guests can submit
-their name, dates, and group size; the site opens WhatsApp with a prepared booking request for the host.
-The guest must send that message, and the host must confirm availability and the final price before the
-stay is confirmed. Payment is arranged at the villa. Keep the WhatsApp number in `script.js` current.
+- Administrator: new booking request, new contact message, cancellation update.
+- Guest: request received, confirmation, rejection, cancellation, payment instructions, and check-in reminder.
 
-## Sync available and closed dates from Airbnb
+The branded templates are localized by the guest's selected language. Email delivery errors do not erase a saved booking request.
 
-The availability calendar can sync from the Airbnb calendar export link.
+## Production setup
 
-In Airbnb, copy the listing calendar export/iCal link. It usually ends in `.ics`. Then open `script.js` and paste it here:
+1. Create a Supabase project and run `database/schema.sql` in its SQL editor.
+2. Add the variables from `.env.example` in Vercel Project Settings → Environment Variables.
+3. Create and verify the sender domain in Resend, then set `EMAIL_FROM` and `RESEND_API_KEY`.
+4. Set `ADMIN_NOTIFICATION_EMAIL` to the inbox that should receive booking and contact alerts.
+5. Set `AIRBNB_ICS_URL` to the private Airbnb export link. It is fetched server-side and must never be added to `script.js`.
 
-```js
-airbnbCalendarIcsUrl: "PASTE_AIRBNB_ICAL_LINK_HERE",
+Vercel runs the protected check-in reminder route daily at 08:00 UTC. Vercel Cron uses `CRON_SECRET` as the bearer authorization value in production.
+
+## Server routes
+
+- `POST /api/booking?action=request`: creates a booking request.
+- `POST /api/booking?action=contact`: stores and notifies about a contact message.
+- `PATCH /api/booking?action=status`: admin-only booking status update.
+- `POST /api/booking?action=payment-instructions`: admin-only guest payment email.
+- `GET|POST /api/cron?action=checkin-reminders`: protected reminder job.
+- `GET /api/airbnb-calendar`: server-side Airbnb iCal proxy.
+
+## Checks
+
+```bash
+npm test
+npm run check
 ```
-
-Use Airbnb's export link only. In Airbnb's calendar sync screen, the fields named "other website link" and "calendar name" are for importing another website calendar into Airbnb. They are not needed for this Villa Lavanda website to read Airbnb.
-
-The site reads that feed and marks unavailable dates automatically:
-
-- Airbnb reserved/booked events become `booked`.
-- Airbnb blocked/unavailable events become `closed`.
-- Future dates not blocked by Airbnb stay `available`.
-
-The colors are:
-
-- Available: green.
-- Closed: red.
-- Booked: soft lavender-plum.
-
-Because Airbnb calendar feeds are often blocked by browser CORS rules, this project includes `api/airbnb-calendar.js`. If the site is deployed on Vercel or a compatible host, keep this setting:
-
-```js
-airbnbCalendarProxyUrl: "/api/airbnb-calendar?url=",
-```
-
-If your hosting is static-only and does not support `/api` functions, the calendar cannot live-sync directly from Airbnb without adding a small proxy on your hosting provider.
-
-When live sync is unavailable, the site shows future dates as `Check` instead of pretending they are available.
-
-## Manual calendar fallback
-
-Manual dates are still available in `script.js` as a fallback:
-
-- `minimumStay`: shown beside the calendar.
-- `calendarUpdated`: shown beside the calendar so guests know how fresh the dates are.
-- `availabilityStartMonth`: first month shown by the calendar, using `YYYY-MM`.
-- `availabilityDates`: add dates using `YYYY-MM-DD`.
-
-Use these manual fallback statuses:
-
-- `booked`: already reserved.
-- `closed`: unavailable because the host has blocked the date.
-
-Any future date not listed in `availabilityDates` is shown as available. Past dates are automatically shown as closed.
-
-## Gallery photos and videos
-
-Real Villa Lavanda photos are stored in `assets/images`.
-
-The categorized gallery is controlled from `script.js` in `galleryCategories`. Current categories include:
-
-- Exterior & Views
-- Pool
-- Terrace & Outdoor Living
-- Bedrooms
-- Living Room
-- Kitchen & Dining
-- Bathrooms
-- Videos
-
-To add more images, copy the file into `assets/images`, then add an item:
-
-```js
-{
-  type: "image",
-  src: "assets/images/example-photo.jpeg",
-  alt: "Short description of the photo"
-}
-```
-
-To add videos, copy the video into `assets/videos`, then add it under the `Videos` category:
-
-```js
-{
-  type: "video",
-  src: "assets/videos/villa-tour.mp4",
-  poster: "assets/images/villa-aerial-brand.jpeg",
-  alt: "Video tour of Villa Lavanda"
-}
-```
-
-## Booking platform consistency
-
-Before launch, make these details match Airbnb and Booking.com exactly:
-
-- Guest capacity.
-- Bedroom and bathroom count.
-- Check-in and check-out times.
-- House rules.
-- Cancellation policy.
-- Amenities.
-- Real guest reviews.
-- Calendar dates and minimum stay.
-- Cleaning fee, tourist tax, deposit, and seasonal charges.
