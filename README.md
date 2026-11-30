@@ -22,6 +22,7 @@ The branded templates are localized by the guest's selected language. Email deli
 3. Create and verify the sender domain in Resend, then set `EMAIL_FROM` and `RESEND_API_KEY`.
 4. Set `ADMIN_NOTIFICATION_EMAIL` to the inbox that should receive booking and contact alerts.
 5. Set `AIRBNB_ICS_URL` to the private Airbnb export link. It is fetched server-side and must never be added to `script.js`.
+6. To show verified Google reviews, enable Places API (New), then set `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID`. The key is used only by the server-side `/api/reviews` route.
 
 Vercel runs the protected check-in reminder route daily at 08:00 UTC. Vercel Cron uses `CRON_SECRET` as the bearer authorization value in production.
 
@@ -33,6 +34,7 @@ Vercel runs the protected check-in reminder route daily at 08:00 UTC. Vercel Cro
 - `POST /api/booking?action=payment-instructions`: admin-only guest payment email.
 - `GET|POST /api/cron?action=checkin-reminders`: protected reminder job.
 - `GET /api/airbnb-calendar`: server-side Airbnb iCal proxy.
+- `GET /api/reviews?source=google`: server-side Google Places review feed.
 
 ## Checks
 

@@ -1,7 +1,7 @@
 {
   "scripts": {
     "test": "node --test tests",
-    "check": "node --check script.js && node --check api/booking.js && node --check api/cron.js && node --test tests"
+    "check": "node --check script.js && node --check api/booking.js && node --check api/cron.js && node --check api/reviews.js && node --test tests"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"

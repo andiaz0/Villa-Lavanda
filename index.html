@@ -451,12 +451,28 @@
           <h2>What guests say about Villa Lavanda.</h2>
         </div>
         <div class="review-grid">
-          <div class="review-airbnb-card">
-            <div class="rating-label">Airbnb reviews</div>
-            <blockquote>
-              Read verified stays directly on the Airbnb listing — dates, photos, and real guest feedback from every booking.
-            </blockquote>
-            <a data-link="airbnb" href="#" target="_blank" rel="noopener">Open Airbnb reviews ↗</a>
+          <div class="review-platforms">
+            <div class="review-airbnb-card">
+              <div class="rating-label">Airbnb reviews</div>
+              <blockquote>
+                Read verified stays directly on the Airbnb listing — dates, photos, and real guest feedback from every booking.
+              </blockquote>
+              <a data-link="airbnb" href="#" target="_blank" rel="noopener">Open Airbnb reviews ↗</a>
+            </div>
+
+            <div class="review-google-card">
+              <div class="rating-label" data-i18n="reviews.google.label">Google reviews</div>
+              <div class="google-rating" data-google-rating hidden>
+                <strong data-google-score></strong>
+                <span class="google-rating-stars" data-google-stars aria-hidden="true"></span>
+                <span data-google-count></span>
+              </div>
+              <blockquote data-i18n="reviews.google.copy">
+                Read verified guest feedback directly on Google Maps.
+              </blockquote>
+              <div class="google-review-list" data-google-reviews hidden></div>
+              <a data-link="maps" data-google-reviews-link href="#" target="_blank" rel="noopener" data-i18n="reviews.google.button">Open Google reviews</a>
+            </div>
           </div>
 
           <div class="review-right">

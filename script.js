@@ -7,7 +7,7 @@ const villaConfig = {
   phoneHref: "tel:+38975406404",
   whatsappHref: "https://wa.me/38975406404",
   airbnbUrl: "https://www.airbnb.com/rooms/1714050000210595231?adults=1&check_in=2026-08-18&check_out=2026-08-19&guests=1&search_mode=regular_search&source_impression_id=p3_1783098629_P3_hT_sLBMpmMK_L&previous_page_section_name=1000&federated_search_id=d4e44d70-0428-4d5d-aa24-520af53ec1f9",
-  mapsUrl: "https://maps.app.goo.gl/fDk6FayZh5pP7uRaA",
+  mapsUrl: "https://maps.app.goo.gl/jqUUNN6CB88AtdKo7?g_st=ic",
   mapLat: 42.046167,
   mapLng: 21.000776,
   mapZoom: 16,
@@ -278,6 +278,10 @@ const inlineTranslations = {
     "reviews.airbnb.label": "Vlerësime Airbnb",
     "reviews.airbnb.copy": "Lexo qëndrimet e verifikuara direkt në Airbnb: data, foto dhe vlerësime reale nga mysafirët.",
     "reviews.airbnb.button": "Hap vlerësimet në Airbnb",
+    "reviews.google.label": "Vlerësime Google",
+    "reviews.google.copy": "Lexo përshtypjet e verifikuara të mysafirëve direkt në Google Maps.",
+    "reviews.google.button": "Hap vlerësimet në Google",
+    "reviews.google.count": "{count} vlerësime në Google",
     "reviews.direct.label": "Vlerësim direkt",
     "reviews.direct.title": "Ke qëndruar te ne? Lër një vlerësim.",
     "reviews.name": "Emri",
@@ -414,6 +418,10 @@ const inlineTranslations = {
     "reviews.airbnb.label": "Airbnb рецензии",
     "reviews.airbnb.copy": "Прочитај проверени престои директно на Airbnb: датуми, фотографии и вистински впечатоци од гости.",
     "reviews.airbnb.button": "Отвори Airbnb рецензии",
+    "reviews.google.label": "Google рецензии",
+    "reviews.google.copy": "Прочитајте потврдени впечатоци од гости директно на Google Maps.",
+    "reviews.google.button": "Отвори Google рецензии",
+    "reviews.google.count": "{count} Google рецензии",
     "reviews.direct.label": "Директна рецензија",
     "reviews.direct.title": "Сте престојувале кај нас? Оставете рецензија.",
     "reviews.name": "Име",
@@ -550,6 +558,10 @@ const inlineTranslations = {
     "reviews.airbnb.label": "Airbnb reviews",
     "reviews.airbnb.copy": "Read verified stays directly on the Airbnb listing: dates, photos, and real guest feedback from every booking.",
     "reviews.airbnb.button": "Open Airbnb reviews",
+    "reviews.google.label": "Google reviews",
+    "reviews.google.copy": "Read verified guest feedback directly on Google Maps.",
+    "reviews.google.button": "Open Google reviews",
+    "reviews.google.count": "{count} Google reviews",
     "reviews.direct.label": "Direct guest review",
     "reviews.direct.title": "Stayed with us? Leave a review.",
     "reviews.name": "Name",
@@ -1383,6 +1395,72 @@ const renderSavedReviews = () => {
   });
 };
 
+const googleRating = document.querySelector("[data-google-rating]");
+const googleScore = document.querySelector("[data-google-score]");
+const googleStars = document.querySelector("[data-google-stars]");
+const googleCount = document.querySelector("[data-google-count]");
+const googleReviews = document.querySelector("[data-google-reviews]");
+const googleReviewsLink = document.querySelector("[data-google-reviews-link]");
+
+const renderGoogleReviews = (place) => {
+  if (!place || !Number.isFinite(Number(place.rating))) return;
+
+  const rating = Number(place.rating);
+  if (googleScore) googleScore.textContent = `${rating.toFixed(1)} / 5`;
+  if (googleStars) googleStars.textContent = "\u2605".repeat(Math.round(rating));
+  if (googleCount) {
+    googleCount.textContent = t("reviews.google.count").replace("{count}", String(place.userRatingCount || 0));
+  }
+  if (googleReviewsLink && place.googleMapsUri) googleReviewsLink.href = place.googleMapsUri;
+  if (googleRating) googleRating.hidden = false;
+
+  if (!googleReviews || !Array.isArray(place.reviews) || !place.reviews.length) return;
+  googleReviews.innerHTML = "";
+  place.reviews.forEach((review) => {
+    const card = document.createElement("article");
+    card.className = "google-review";
+    const header = document.createElement("div");
+    header.className = "google-review-header";
+    const name = review.authorUri ? document.createElement("a") : document.createElement("strong");
+    name.textContent = review.author || "Google guest";
+    if (review.authorUri) {
+      name.href = review.authorUri;
+      name.target = "_blank";
+      name.rel = "noopener";
+    }
+    const stars = document.createElement("span");
+    stars.className = "google-review-stars";
+    stars.textContent = "\u2605".repeat(Math.max(1, Math.min(5, Number(review.rating) || 0)));
+    stars.setAttribute("aria-label", `${review.rating || 0} / 5`);
+    header.append(name, stars);
+    card.append(header);
+
+    if (review.text) {
+      const text = document.createElement("p");
+      text.textContent = review.text;
+      card.append(text);
+    }
+    if (review.published) {
+      const published = document.createElement("span");
+      published.className = "google-review-date";
+      published.textContent = review.published;
+      card.append(published);
+    }
+    googleReviews.append(card);
+  });
+  googleReviews.hidden = false;
+};
+
+const loadGoogleReviews = async () => {
+  try {
+    const response = await fetch("/api/reviews?source=google");
+    if (!response.ok) return;
+    renderGoogleReviews(await response.json());
+  } catch {
+    // The direct Google Maps link remains available if the integration is unavailable.
+  }
+};
+
 reviewForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -1563,6 +1641,7 @@ const initialiseSite = async () => {
   renderCalendar();
   renderGallery();
   renderSavedReviews();
+  loadGoogleReviews();
   syncAirbnbCalendar();
   window.setTimeout(showOffer, 8500);
 };
