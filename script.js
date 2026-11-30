@@ -1211,6 +1211,8 @@ const createGalleryMedia = (item) => {
   return image;
 };
 
+let activeGalleryCategoryId = villaConfig.galleryCategories[0]?.id || "";
+
 const renderGallery = () => {
   const galleryRoot = document.querySelector("[data-gallery]");
   if (!galleryRoot || !Array.isArray(villaConfig.galleryCategories)) {
@@ -1219,54 +1221,79 @@ const renderGallery = () => {
 
   galleryRoot.innerHTML = "";
 
-  let galleryImageIndex = 0;
+  const category = villaConfig.galleryCategories.find((item) => item.id === activeGalleryCategoryId)
+    || villaConfig.galleryCategories[0];
+  activeGalleryCategoryId = category?.id || "";
 
-  villaConfig.galleryCategories.forEach((category) => {
-    const section = document.createElement("section");
-    section.className = "gallery-category";
-    section.id = `gallery-${category.id}`;
-    section.setAttribute("aria-labelledby", `gallery-${category.id}-title`);
-
-    const heading = document.createElement("h3");
-    heading.id = `gallery-${category.id}-title`;
-    heading.className = "gallery-category-title";
-    heading.textContent = t(category.titleKey);
-
-    const grid = document.createElement("div");
-    grid.className = "gallery-grid";
-
-    if (!category.items?.length) {
-      const empty = document.createElement("p");
-      empty.className = "gallery-empty";
-      empty.textContent = t(category.emptyKey) || "Photos will be added soon.";
-      section.append(heading, empty);
-      galleryRoot.append(section);
-      return;
-    }
-
-    category.items.forEach((item, itemIndex) => {
-      const media = createGalleryMedia(item);
-      const figure = document.createElement("figure");
-      figure.className = `gallery-item gallery-item-${item.type || "image"}${itemIndex === 0 && item.type !== "video" ? " gallery-item-featured" : ""}`;
-
-      if (item.type === "image") {
-        const trigger = document.createElement("button");
-        trigger.type = "button";
-        trigger.className = "gallery-image-trigger";
-        trigger.dataset.galleryIndex = String(galleryImageIndex);
-        trigger.setAttribute("aria-label", `Open photo: ${item.alt || "Villa Lavanda"}`);
-        trigger.append(media);
-        figure.append(trigger);
-        galleryImageIndex += 1;
-      } else {
-        figure.append(media);
-      }
-      grid.append(figure);
+  const tabs = document.createElement("div");
+  tabs.className = "gallery-tabs";
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", "Villa photo categories");
+  villaConfig.galleryCategories.forEach((item) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "gallery-tab";
+    tab.textContent = t(item.titleKey);
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", String(item.id === category.id));
+    tab.addEventListener("click", () => {
+      if (activeGalleryCategoryId === item.id) return;
+      activeGalleryCategoryId = item.id;
+      renderGallery();
     });
-
-    section.append(heading, grid);
-    galleryRoot.append(section);
+    tabs.append(tab);
   });
+
+  const section = document.createElement("section");
+  section.className = "gallery-category";
+  section.id = `gallery-${category.id}`;
+  section.setAttribute("aria-labelledby", `gallery-${category.id}-title`);
+
+  const headingRow = document.createElement("div");
+  headingRow.className = "gallery-category-heading";
+  const heading = document.createElement("h3");
+  heading.id = `gallery-${category.id}-title`;
+  heading.className = "gallery-category-title";
+  heading.textContent = t(category.titleKey);
+  const count = document.createElement("span");
+  count.className = "gallery-category-count";
+  count.textContent = String(category.items?.length || 0);
+  headingRow.append(heading, count);
+
+  if (!category.items?.length) {
+    const empty = document.createElement("p");
+    empty.className = "gallery-empty";
+    empty.textContent = t(category.emptyKey) || "Photos will be added soon.";
+    section.append(headingRow, empty);
+    galleryRoot.append(tabs, section);
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "gallery-grid";
+  let galleryImageIndex = 0;
+  category.items.forEach((item, itemIndex) => {
+    const media = createGalleryMedia(item);
+    const figure = document.createElement("figure");
+    figure.className = `gallery-item gallery-item-${item.type || "image"}${itemIndex === 0 && item.type !== "video" ? " gallery-item-featured" : ""}`;
+
+    if (item.type === "image") {
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "gallery-image-trigger";
+      trigger.dataset.galleryIndex = String(galleryImageIndex);
+      trigger.setAttribute("aria-label", `Open photo: ${item.alt || "Villa Lavanda"}`);
+      trigger.append(media);
+      figure.append(trigger);
+      galleryImageIndex += 1;
+    } else {
+      figure.append(media);
+    }
+    grid.append(figure);
+  });
+
+  section.append(headingRow, grid);
+  galleryRoot.append(tabs, section);
 };
 
 document.querySelectorAll("[data-language]").forEach((button) => {
