@@ -6,7 +6,7 @@ Villa Lavanda is a multilingual villa website with server-side booking requests,
 
 The public website supports Albanian (default), Macedonian, and English. The language selector stores the visitor's choice and loads its catalog from `locales/sq.json`, `locales/mk.json`, or `locales/en.json`. Inline translations remain only as a fallback for opening the site directly from disk.
 
-## Booking and contact notifications
+## Booking and contact notifications....
 
 `/api/booking?action=request` stores a booking request in Supabase and sends these notifications through Resend when mail settings are configured:
 
