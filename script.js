@@ -975,7 +975,9 @@ const calendarPrev = document.querySelector("[data-calendar-prev]");
 const calendarNext = document.querySelector("[data-calendar-next]");
 const calendarSyncStatus = document.querySelector("[data-calendar-sync-status]");
 let availabilityDates = { ...villaConfig.availabilityDates };
-let calendarSyncState = villaConfig.airbnbCalendarSync && villaConfig.airbnbCalendarIcsUrl ? "syncing" : "manual";
+// The private iCal URL stays on the server. The browser only knows about the
+// same-origin proxy, so use that proxy to determine whether sync is enabled.
+let calendarSyncState = villaConfig.airbnbCalendarSync && villaConfig.airbnbCalendarProxyUrl ? "syncing" : "manual";
 
 const formatDateKey = (date) => {
   const year = date.getFullYear();
