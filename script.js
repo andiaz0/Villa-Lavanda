@@ -1680,7 +1680,7 @@ initialiseSite();
 ;(() => {
  const form=document.getElementById("stay-quote"); if(!form)return;
  const output=document.getElementById("stay-result"), button=form.querySelector("button");
- let message="";
+ let message=""; const strings={"en":["Private stays","Choose your escape","Romantic getaway","Private villa and jacuzzi for two.","Family & friends","3–6 guests · Entire villa","Private celebrations","Up to 10 guests · 13:00–20:00 · No overnight stay","night","event","Inquire on WhatsApp","Festive season","27 December – 2 January","1–2 guests","3–6 guests","Minimum two nights","Plan your stay","Check-in · 13:00","Check-out · 10:00","Guests","Request stay on WhatsApp",tr(21),tr(22),tr(23),tr(24),"Nights","Estimated total","No Airbnb blocks found. Host confirmation required.","Availability not verified. Ask the host.","Hello Villa Lavanda! I would like to request a stay.","Check-in","Check-out","Please confirm availability.","Hello Villa Lavanda! I would like to inquire about a private event."],"sq":["Qëndrime private","Zgjidhni përvojën tuaj","Pushim romantik","Vilë private dhe xhakuzi për dy persona.","Familja dhe miqtë","3–6 persona · E gjithë vila","Festa private","Deri në 10 persona · 13:00–20:00 · Pa fjetje","natë","event","Pyet në WhatsApp","Sezoni festiv","27 dhjetor – 2 janar","1–2 persona","3–6 persona","Minimumi dy net","Planifikoni qëndrimin","Hyrja · 13:00","Dalja · 10:00","Persona","Kërko rezervim në WhatsApp","Zgjidhni data të vlefshme.","Na kontaktoni për qëndrime të gjata.","Gjatë festave kërkohen të paktën dy net.","Datat e zgjedhura përfshijnë net të padisponueshme.","Net","Totali i parashikuar","Nuk ka bllokime në Airbnb. Kërkohet konfirmimi i pronarit.","Disponueshmëria nuk është verifikuar. Kontaktoni pronarin.","Përshëndetje Villa Lavanda! Dua të kërkoj një rezervim.","Hyrja","Dalja","Ju lutem konfirmoni disponueshmërinë.","Përshëndetje Villa Lavanda! Dua të informohem për një festë private."],"mk":["Приватен престој","Изберете го вашето доживување","Романтичен одмор","Приватна вила и џакузи за двајца.","Семејство и пријатели","3–6 лица · Целата вила","Приватни прослави","До 10 лица · 13:00–20:00 · Без ноќевање","ноќ","настан","Прашајте на WhatsApp","Празнична сезона","27 декември – 2 јануари","1–2 лица","3–6 лица","Најмалку две ноќевања","Планирајте го престојот","Пријавување · 13:00","Одјавување · 10:00","Гости","Побарајте резервација на WhatsApp","Изберете важечки датуми.","Контактирајте нè за подолг престој.","За празниците се потребни најмалку две ноќевања.","Избраните датуми вклучуваат недостапни ноќевања.","Ноќевања","Проценета вкупна цена","Нема блокирани датуми на Airbnb. Потребна е потврда од домаќинот.","Достапноста не е проверена. Контактирајте го домаќинот.","Здраво Villa Lavanda! Сакам да побарам резервација.","Пријавување","Одјавување","Ве молам потврдете ја достапноста.","Здраво Villa Lavanda! Сакам информации за приватна прослава."]}; const tr=i=>(strings[currentLanguage]||strings.en)[i]; function localize(){form.closest(".vp").querySelectorAll("[data-vp]").forEach(el=>el.textContent=tr(Number(el.dataset.vp)));document.getElementById("vp-event").href=villaConfig.whatsappHref+"?text="+encodeURIComponent(tr(33));quote();}
  function quote(){
  button.disabled=true; message="";
  const a=form.elements.arrival.value,b=form.elements.departure.value,g=Number(form.elements.guests.value);
@@ -1695,12 +1695,12 @@ initialiseSite();
  }
  if(holiday&&nights<2){output.textContent="Holiday stays require at least two nights.";return;}
  if(blocked){output.textContent="Selected dates include unavailable nights.";return;}
- output.textContent=nights+" night(s) · €"+total+" · "+(calendarSyncState==="synced"?"No Airbnb blocks found; host confirmation required.":"Availability not verified; ask the host.");
- message="Hello Villa Lavanda! I would like to request "+a+" to "+b+" for "+g+" guests. Estimated total: €"+total+". Please confirm availability.";
+ output.textContent=tr(25)+": "+nights+" · "+tr(26)+": €"+total+"\n"+tr(calendarSyncState==="synced"?27:28);
+ message=[tr(29),tr(30)+": "+a+" (13:00)",tr(31)+": "+b+" (10:00)",tr(19)+": "+g,tr(26)+": €"+total,tr(32)].join("\n");
  button.disabled=false;
  }
  form.addEventListener("input",quote);
  form.addEventListener("submit",e=>{e.preventDefault();quote();if(message)window.open(villaConfig.whatsappHref+"?text="+encodeURIComponent(message),"_blank","noopener");});
  const status=document.querySelector("[data-calendar-sync-status]");if(status)new MutationObserver(quote).observe(status,{childList:true,subtree:true,characterData:true});
- quote();
+ new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]}); localize();
 })();
