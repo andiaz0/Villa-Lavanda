@@ -6,7 +6,7 @@ const villaConfig = {
   phoneDisplay: "+389 75 406 404",
   phoneHref: "tel:+38975406404",
   whatsappHref: "https://wa.me/38975406404",
-  airbnbUrl: "https://www.airbnb.com/rooms/1714050000210595231?adults=1&check_in=2026-08-18&check_out=2026-08-19&guests=1&search_mode=regular_search&source_impression_id=p3_1783098629_P3_hT_sLBMpmMK_L&previous_page_section_name=1000&federated_search_id=d4e44d70-0428-4d5d-aa24-520af53ec1f9",
+  airbnbUrl: "https://www.airbnb.com/rooms/1714050000210595231",
   mapsUrl: "https://maps.app.goo.gl/jqUUNN6CB88AtdKo7?g_st=ic",
   mapLat: 42.046167,
   mapLng: 21.000776,
@@ -987,8 +987,8 @@ const formatDateKey = (date) => {
 };
 
 const getInitialCalendarMonth = () => {
-  const [year, month] = villaConfig.availabilityStartMonth.split("-").map(Number);
-  return new Date(year, month - 1, 1);
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), 1);
 };
 
 let activeCalendarMonth = getInitialCalendarMonth();
@@ -1672,7 +1672,8 @@ const initialiseSite = async () => {
   renderSavedReviews();
   loadGoogleReviews();
   syncAirbnbCalendar();
-  window.setTimeout(showOffer, 8500);
+  
 };
 
 initialiseSite();
+
