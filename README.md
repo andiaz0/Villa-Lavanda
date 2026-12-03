@@ -15,7 +15,7 @@ The public website supports Albanian (default), Macedonian, and English. The lan
 
 The branded templates are localized by the guest's selected language. Email delivery errors do not erase a saved booking request.
 
-## Production setup
+## Production setupwddw
 
 1. Create a Supabase project and run `database/schema.sql` in its SQL editor.
 2. Add the variables from `.env.example` in Vercel Project Settings → Environment Variables.
