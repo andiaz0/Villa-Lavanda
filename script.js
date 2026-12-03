@@ -1676,3 +1676,31 @@ const initialiseSite = async () => {
 };
 
 initialiseSite();
+
+;(() => {
+ const form=document.getElementById("stay-quote"); if(!form)return;
+ const output=document.getElementById("stay-result"), button=form.querySelector("button");
+ let message="";
+ function quote(){
+ button.disabled=true; message="";
+ const a=form.elements.arrival.value,b=form.elements.departure.value,g=Number(form.elements.guests.value);
+ if(a)form.elements.departure.min=formatDateKey(addDays(new Date(a+"T12:00:00"),1));
+ if(!a||!b||a<todayValue||b<=a){output.textContent="Select valid future dates.";return;}
+ let nights=0,total=0,holiday=false,blocked=false;
+ for(let d=new Date(a+"T12:00:00");formatDateKey(d)<b;d=addDays(d,1)){
+ if(++nights>365){output.textContent="Please inquire for long stays.";return;}
+ const key=formatDateKey(d),m=d.getMonth(),day=d.getDate(),special=(m===11&&day>=27)||(m===0&&day<=2);
+ holiday=holiday||special; total+=special?(g<=2?200:250):(g<=2?150:200);
+ blocked=blocked||Boolean(availabilityDates[key]&&availabilityDates[key]!=="available");
+ }
+ if(holiday&&nights<2){output.textContent="Holiday stays require at least two nights.";return;}
+ if(blocked){output.textContent="Selected dates include unavailable nights.";return;}
+ output.textContent=nights+" night(s) · €"+total+" · "+(calendarSyncState==="synced"?"No Airbnb blocks found; host confirmation required.":"Availability not verified; ask the host.");
+ message="Hello Villa Lavanda! I would like to request "+a+" to "+b+" for "+g+" guests. Estimated total: €"+total+". Please confirm availability.";
+ button.disabled=false;
+ }
+ form.addEventListener("input",quote);
+ form.addEventListener("submit",e=>{e.preventDefault();quote();if(message)window.open(villaConfig.whatsappHref+"?text="+encodeURIComponent(message),"_blank","noopener");});
+ const status=document.querySelector("[data-calendar-sync-status]");if(status)new MutationObserver(quote).observe(status,{childList:true,subtree:true,characterData:true});
+ quote();
+})();
