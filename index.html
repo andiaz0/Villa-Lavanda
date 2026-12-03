@@ -145,7 +145,7 @@
         <a href="#amenities">Amenities</a>
         <a href="#location">Location</a>
         <a href="#reviews">Reviews</a>
-        <a class="nav-cta" href="#book">Book</a>
+        <a class="nav-cta" href="#stay-pricing">Book</a>
       </nav>
 
       <div class="language-switcher" aria-label="Language">
@@ -161,61 +161,22 @@
       <button type="button" data-announcement-close aria-label="Dismiss announcement">&times;</button>
     </aside>
 
-    <main id="main">
+    <main id="main"><span id="top"></span>
 <style>
 html{touch-action:manipulation}.vt{background:#171b18;color:#f7f5ef;padding:clamp(16px,3vw,40px);font-family:system-ui,sans-serif;isolation:isolate}.vt *{box-sizing:border-box;touch-action:manipulation}.vt-head{max-width:1100px;margin:auto auto 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.vt h1,.vt h2{font-family:Georgia,serif;font-weight:400;color:inherit;margin:0;line-height:1.1}.vt h1{font-size:clamp(32px,5vw,64px)}.vt-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#c8cbbf;margin:0 0 8px}.vt-book,.vt button{border:1px solid #ffffff40;border-radius:30px;background:#ffffff12;color:inherit;padding:10px 15px;font:inherit;font-size:13px;min-height:44px;cursor:pointer}.vt-book{background:#eae5d6;color:#202820;text-decoration:none;white-space:nowrap}.vt-layout{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}.vt-stage{position:relative;overflow:hidden;border-radius:18px;background:#0e110f;aspect-ratio:1/1;isolation:isolate}.vt-map{position:absolute;inset:0;overflow:hidden;transition:transform 1.1s cubic-bezier(.2,.75,.2,1);transform-origin:var(--zx,50%) var(--zy,50%)}.vt-map img{position:absolute;width:100%;height:auto;max-width:none;top:50%;left:0;transform:translateY(-65%);display:block}.vt-dot{position:absolute!important;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;width:44px;height:44px;padding:0!important;background:transparent!important;border:0!important;display:grid;place-items:center}.vt-dot:before{content:"";width:15px;height:15px;border:2px solid #fff;background:#a6aaa5;border-radius:50%;box-shadow:0 0 0 6px #1117;animation:vtpulse 2.4s infinite}.vt-dot span{position:absolute;left:50%;top:36px;transform:translateX(-50%);font-size:11px;white-space:nowrap;background:#141914d9;padding:4px 8px;border-radius:12px;pointer-events:none}.vt-dot:focus-visible,.vt button:focus-visible{outline:2px solid #fff;outline-offset:2px}.vt.zoom .vt-map{transform:scale(2.2)}.vt.zoom .vt-dot{opacity:0;pointer-events:none}.vt-panel{position:absolute;inset:0;z-index:3;background:#101410;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.vt-panel.open{opacity:1;visibility:visible}.vt-panel-bar,.vt-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}.vt-panel h2{font-size:22px}.vt-photo{width:100%;height:100%;min-height:0;object-fit:contain;display:block;transition:opacity .2s}.vt-nav{justify-content:center}.vt-nav button{min-width:48px}.vt-side h2{font-size:clamp(25px,3vw,38px)}.vt-side p{color:#c9cdc3;font-size:14px;line-height:1.6}.vt-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt-foot button{text-align:left}.vt-foot button[aria-pressed=true]{background:#eae5d6;color:#202820}.vt-status{font-size:12px;color:#c9cdc3;min-height:18px}.vt-note{font-size:11px!important}.vt button:disabled{opacity:.45;cursor:default}@keyframes vtpulse{50%{box-shadow:0 0 0 10px #fff2}}@media(max-width:700px){.vt-layout{grid-template-columns:1fr;gap:16px}.vt-stage{aspect-ratio:4/5}.vt-head h1{font-size:34px}.vt-side h2{font-size:25px}.vt-dot span{font-size:10px}.vt-foot{grid-template-columns:repeat(3,minmax(0,1fr))}.vt-foot button{text-align:center;padding:8px 4px;font-size:12px}}@media(prefers-reduced-motion:reduce){.vt *{transition:none!important;animation:none!important}}
 </style>
-<section class="vt" id="villa-tour" aria-label="Interactive villa tour"><div class="vt-head"><div><p class="vt-kicker">Tetovo · Private retreat</p><h1>Villa Lavanda</h1></div><a class="vt-book" href="#availability">Book now</a></div><div class="vt-layout"><div class="vt-stage"><div class="vt-map"><img src="assets/images/villa-aerial-evening.jpeg" alt="Villa Lavanda aerial view" fetchpriority="high" draggable="false"></div><div class="vt-panel" aria-hidden="true" inert><div class="vt-panel-bar"><button type="button" class="vt-back">‹ Overview</button><h2></h2></div><img class="vt-photo" alt="" draggable="false"><div class="vt-nav"><button type="button" data-step="-1" aria-label="Previous photo">‹</button><span aria-live="polite"></span><button type="button" data-step="1" aria-label="Next photo">›</button></div></div></div><div class="vt-side"><p class="vt-kicker">The virtual tour</p><h2>Explore your stay.</h2><p>Tap a point on the villa or choose a space below. Swipe through the photographs to see more.</p><div class="vt-foot"></div><p class="vt-status" role="status"></p><p class="vt-note">Real photographs of Villa Lavanda.</p></div></div></section>
+<section class="vt" id="villa-tour" aria-label="Interactive villa tour"><div class="vt-head"><div><p class="vt-kicker">Tetovo · Private retreat</p><h1>Villa Lavanda</h1></div><a class="vt-book" href="#stay-pricing">Book now</a></div><div class="vt-layout"><div class="vt-stage"><div class="vt-map"><img src="assets/images/villa-aerial-evening.jpeg" alt="Villa Lavanda aerial view" fetchpriority="high" draggable="false"></div><div class="vt-panel" aria-hidden="true" inert><div class="vt-panel-bar"><button type="button" class="vt-back">‹ Overview</button><h2></h2></div><img class="vt-photo" alt="" draggable="false"><div class="vt-nav"><button type="button" data-step="-1" aria-label="Previous photo">‹</button><span aria-live="polite"></span><button type="button" data-step="1" aria-label="Next photo">›</button></div></div></div><div class="vt-side"><p class="vt-kicker">The virtual tour</p><h2>Explore your stay.</h2><p>Tap a point on the villa or choose a space below. Swipe through the photographs to see more.</p><div class="vt-foot"></div><p class="vt-status" role="status"></p><p class="vt-note">Real photographs of Villa Lavanda.</p></div></div></section>
 <script>
 (()=>{const root=document.querySelector('.vt'),map=root.querySelector('.vt-map'),aerial=map.querySelector('img'),panel=root.querySelector('.vt-panel'),foot=root.querySelector('.vt-foot'),photo=panel.querySelector('img'),title=panel.querySelector('h2'),count=panel.querySelector('.vt-nav span'),status=root.querySelector('.vt-status'),back=panel.querySelector('.vt-back');const areas=[['Pool',37,66,['villa-pool-day','pool-mountain-view','pool-view-day','pool-night-detail']],['Hot tub',38,71,['hot-tub-day-valley','hot-tub-exterior-day','hot-tub-evening-purple','hot-tub-evening-green']],['Terrace',55,63,['villa-terrace-day','terrace-day-lounge','terrace-night-view']],['Interiors',46,59,['living-room','fireplace-lounge','kitchen','dinning','bedroom-double','bedroom-twin','bathroom','bathroom2']],['Bedrooms',null,null,['bedroom-double','bedroom-twin']],['Bathrooms',null,null,['bathroom','bathroom2']]];let current=0,index=0,timer,last,token=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const src=(i,j)=>'assets/images/'+areas[i][3][j]+'.jpeg';function position(){const r=aerial.getBoundingClientRect(),m=map.getBoundingClientRect();if(!r.width||root.classList.contains('zoom'))return;map.querySelectorAll('.vt-dot').forEach(b=>{const a=areas[+b.dataset.area];b.style.setProperty('--x',((r.left-m.left+r.width*a[1]/100)/m.width*100)+'%');b.style.setProperty('--y',((r.top-m.top+r.height*a[2]/100)/m.height*100)+'%');});}function show(){const id=++token,a=areas[current],url=src(current,index);title.textContent=a[0];count.textContent=(index+1)+' / '+a[3].length;status.textContent='Loading photo…';const img=new Image();img.onload=()=>{if(id!==token)return;photo.src=url;photo.alt=a[0]+' at Villa Lavanda';photo.style.opacity=1;status.textContent='';const next=new Image();next.src=src(current,(index+1)%a[3].length);};img.onerror=()=>{if(id!==token)return;photo.removeAttribute('src');photo.alt='Photo unavailable';status.textContent='Photo unavailable. Try the next photo.';};img.src=url;}function open(i,b){clearTimeout(timer);last=b;current=i;index=0;foot.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.area===i)));show();if(panel.classList.contains('open'))return;const dot=map.querySelector('[data-area="'+i+'"]');map.style.setProperty('--zx',dot?.style.getPropertyValue('--x')||'50%');map.style.setProperty('--zy',dot?.style.getPropertyValue('--y')||'50%');root.classList.add('zoom');map.inert=true;timer=setTimeout(()=>{panel.classList.add('open');panel.inert=false;panel.setAttribute('aria-hidden','false');back.focus({preventScroll:true});},reduced?0:750);}function close(){clearTimeout(timer);++token;panel.classList.remove('open');panel.inert=true;panel.setAttribute('aria-hidden','true');root.classList.remove('zoom');map.inert=false;status.textContent='';foot.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));last?.focus({preventScroll:true});setTimeout(position,1150);}areas.forEach((a,i)=>{for(const parent of a[1]===null?[foot]:[map,foot]){const b=document.createElement('button');b.type='button';b.dataset.area=i;b.setAttribute('aria-label',a[0]);if(parent===map){b.className='vt-dot';const label=document.createElement('span');label.textContent=a[0];b.append(label);}else{b.textContent=a[0];b.setAttribute('aria-pressed','false');}b.addEventListener('click',()=>open(i,b));parent.append(b);}});function step(n){index=(index+n+areas[current][3].length)%areas[current][3].length;show();}back.addEventListener('click',close);panel.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.step)));let x=0,y=0;photo.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});photo.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);},{passive:true});root.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(panel.classList.contains('open')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});root.addEventListener('dblclick',e=>e.preventDefault());aerial.addEventListener('load',position);if(aerial.complete)position();new ResizeObserver(position).observe(map);})();
 </script>
-      <section class="hero" id="top" aria-label="Villa Lavanda introduction">
-        <picture class="hero-media">
-          <source
-            media="(max-width: 720px)"
-            srcset="assets/images/villa-exterior-day.jpeg"
-          />
-          <img
-            src="assets/images/villa-exterior-day.jpeg"
-            alt="Villa Lavanda exterior and pool in daylight"
-            width="1152"
-            height="2048"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
-        <div class="hero-shade"></div>
+      
 
-        <div class="hero-content">
-          <p class="eyebrow">Private villa retreat</p>
-          <h2>Villa Lavanda</h2>
-          <p class="hero-copy">
-            A refined villa stay shaped around quiet mornings, garden air, generous rooms, and evenings
-            that feel easy from the moment guests arrive.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#availability">Check availability</a>
-            <a class="button button-quiet" href="#gallery">View the villa</a>
-          </div>
-        </div>
+      
 
-        <aside class="hero-details" aria-label="Villa highlights">
-          <div>
-            <strong data-config="guests">6</strong>
-            <span>Guests</span>
-          </div>
-          <div>
-            <strong data-config="bedrooms">2</strong>
-            <span>Bedrooms</span>
-          </div>
-          <div>
-            <strong data-config="bathrooms">2</strong>
-            <span>Bathrooms</span>
-          </div>
-        </aside>
-      </section>
-
-      <section class="booking-strip" id="book" aria-label="Booking options">
+      <section class="section vp" id="stay-pricing"><style>
+.vp{padding-block:64px;color:#24332b}.vp .vp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.vp article{border:1px solid #d8d9cd;border-radius:20px;overflow:hidden;background:#f9f7f0;display:flex;flex-direction:column}.vp article>div{padding:22px;flex:1}.vp .vp-photo{width:100%;height:180px;object-fit:cover}.vp h3{font-size:1.35rem;margin:0 0 10px}.vp .vp-price{font-size:2rem;font-weight:600;margin-top:20px}.vp .vp-price small{font-size:.85rem;font-weight:400}.vp .vp-holiday{background:#253a30;color:#fff8e8;border-radius:20px;padding:26px;margin:20px 0;display:grid;gap:12px}.vp .vp-rates{display:flex;gap:24px;flex-wrap:wrap}.vp .vp-rates strong{font-size:1.5rem;display:block}.vp form{background:#f9f7f0;border:1px solid #d8d9cd;border-radius:20px;padding:24px;display:grid;gap:16px}.vp .vp-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.vp label{display:grid;gap:8px;font-size:.85rem;min-width:0}.vp input,.vp select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #c9cfc3;border-radius:10px;background:white;color:#24332b;padding:12px;font:inherit}.vp #stay-result{background:#e8ece3;padding:16px;border-radius:12px;white-space:pre-line}.vp button:disabled{opacity:.5;cursor:not-allowed}.vp .vp-event{display:inline-block;margin-top:12px;text-decoration:underline;color:inherit}.vp .vp-kicker{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}@media(max-width:760px){.vp .vp-cards,.vp .vp-fields{grid-template-columns:1fr}.vp .vp-photo{height:200px}.vp form{padding:18px}}
+</style><div class="section-heading"><p class="eyebrow"><span data-vp="0">Private stays</span></p><h2><span data-vp="1">Choose your escape</span></h2></div><div class="vp-cards"><article><img class="vp-photo" src="assets/images/hot-tub-evening-purple.jpeg" alt="" loading="lazy"><div><h3><span data-vp="2">Romantic getaway</span></h3><p><span data-vp="3">Private villa and jacuzzi for two.</span></p><p class="vp-price">€150 <small>/ <span data-vp="8">night</span></small></p></div></article><article><img class="vp-photo" src="assets/images/villa-pool-day.jpeg" alt="" loading="lazy"><div><h3><span data-vp="4">Family & friends</span></h3><p><span data-vp="5">3–6 guests · Entire villa</span></p><p class="vp-price">€200 <small>/ <span data-vp="8">night</span></small></p></div></article><article><img class="vp-photo" src="assets/images/terrace-day-lounge.jpeg" alt="" loading="lazy"><div><h3><span data-vp="6">Private celebrations</span></h3><p><span data-vp="7">Up to 10 guests · 13:00–20:00 · No overnight stay</span></p><p class="vp-price">€350 <small>/ <span data-vp="9">event</span></small></p><a class="vp-event" id="vp-event" href="https://wa.me/38975406404" target="_blank" rel="noopener"><span data-vp="10">Inquire on WhatsApp</span></a></div></article></div><div class="vp-holiday"><span class="vp-kicker"><span data-vp="11">Festive season</span></span><h3><span data-vp="12">27 December – 2 January</span></h3><div class="vp-rates"><div><span data-vp="13">1–2 guests</span><strong>€200 / <span data-vp="8">night</span></strong></div><div><span data-vp="14">3–6 guests</span><strong>€250 / <span data-vp="8">night</span></strong></div></div><p><span data-vp="15">Minimum two nights</span></p></div><form id="stay-quote"><h3><span data-vp="16">Plan your stay</span></h3><div class="vp-fields"><label><span data-vp="17">Check-in · 13:00</span><input required type="date" name="arrival"></label><label><span data-vp="18">Check-out · 10:00</span><input required type="date" name="departure"></label><label><span data-vp="19">Guests</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div><p id="stay-result" role="status" aria-live="polite"></p><button class="button button-primary" type="submit" disabled><span data-vp="20">Request stay on WhatsApp</span></button></form></section>
+<section class="booking-strip" id="book" aria-label="Booking options">
         <div class="section-kicker">Reserve your stay</div>
         <div class="booking-grid">
           <article class="booking-card airbnb-card">
@@ -237,8 +198,7 @@ html{touch-action:manipulation}.vt{background:#171b18;color:#f7f5ef;padding:clam
           </article>
         </div>
       </section>
-
-      <section class="section availability" id="availability" aria-labelledby="availability-title">
+<section class="section availability" id="availability" aria-labelledby="availability-title">
         <div class="availability-copy">
           <p class="eyebrow">Availability</p>
           <h2 id="availability-title">See open dates before choosing where to book.</h2>
@@ -298,9 +258,7 @@ html{touch-action:manipulation}.vt{background:#171b18;color:#f7f5ef;padding:clam
         </div>
       </section>
 
-      <section class="section vp" id="stay-pricing"><style>
-.vp{padding-block:64px;color:#24332b}.vp .vp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.vp article{border:1px solid #d8d9cd;border-radius:20px;overflow:hidden;background:#f9f7f0;display:flex;flex-direction:column}.vp article>div{padding:22px;flex:1}.vp .vp-photo{width:100%;height:180px;object-fit:cover}.vp h3{font-size:1.35rem;margin:0 0 10px}.vp .vp-price{font-size:2rem;font-weight:600;margin-top:20px}.vp .vp-price small{font-size:.85rem;font-weight:400}.vp .vp-holiday{background:#253a30;color:#fff8e8;border-radius:20px;padding:26px;margin:20px 0;display:grid;gap:12px}.vp .vp-rates{display:flex;gap:24px;flex-wrap:wrap}.vp .vp-rates strong{font-size:1.5rem;display:block}.vp form{background:#f9f7f0;border:1px solid #d8d9cd;border-radius:20px;padding:24px;display:grid;gap:16px}.vp .vp-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.vp label{display:grid;gap:8px;font-size:.85rem;min-width:0}.vp input,.vp select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #c9cfc3;border-radius:10px;background:white;color:#24332b;padding:12px;font:inherit}.vp #stay-result{background:#e8ece3;padding:16px;border-radius:12px;white-space:pre-line}.vp button:disabled{opacity:.5;cursor:not-allowed}.vp .vp-event{display:inline-block;margin-top:12px;text-decoration:underline;color:inherit}.vp .vp-kicker{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}@media(max-width:760px){.vp .vp-cards,.vp .vp-fields{grid-template-columns:1fr}.vp .vp-photo{height:200px}.vp form{padding:18px}}
-</style><div class="section-heading"><p class="eyebrow"><span data-vp="0">Private stays</span></p><h2><span data-vp="1">Choose your escape</span></h2></div><div class="vp-cards"><article><img class="vp-photo" src="assets/images/hot-tub-evening-purple.jpeg" alt="" loading="lazy"><div><h3><span data-vp="2">Romantic getaway</span></h3><p><span data-vp="3">Private villa and jacuzzi for two.</span></p><p class="vp-price">€150 <small>/ <span data-vp="8">night</span></small></p></div></article><article><img class="vp-photo" src="assets/images/villa-pool-day.jpeg" alt="" loading="lazy"><div><h3><span data-vp="4">Family & friends</span></h3><p><span data-vp="5">3–6 guests · Entire villa</span></p><p class="vp-price">€200 <small>/ <span data-vp="8">night</span></small></p></div></article><article><img class="vp-photo" src="assets/images/terrace-day-lounge.jpeg" alt="" loading="lazy"><div><h3><span data-vp="6">Private celebrations</span></h3><p><span data-vp="7">Up to 10 guests · 13:00–20:00 · No overnight stay</span></p><p class="vp-price">€350 <small>/ <span data-vp="9">event</span></small></p><a class="vp-event" id="vp-event" href="https://wa.me/38975406404" target="_blank" rel="noopener"><span data-vp="10">Inquire on WhatsApp</span></a></div></article></div><div class="vp-holiday"><span class="vp-kicker"><span data-vp="11">Festive season</span></span><h3><span data-vp="12">27 December – 2 January</span></h3><div class="vp-rates"><div><span data-vp="13">1–2 guests</span><strong>€200 / <span data-vp="8">night</span></strong></div><div><span data-vp="14">3–6 guests</span><strong>€250 / <span data-vp="8">night</span></strong></div></div><p><span data-vp="15">Minimum two nights</span></p></div><form id="stay-quote"><h3><span data-vp="16">Plan your stay</span></h3><div class="vp-fields"><label><span data-vp="17">Check-in · 13:00</span><input required type="date" name="arrival"></label><label><span data-vp="18">Check-out · 10:00</span><input required type="date" name="departure"></label><label><span data-vp="19">Guests</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div><p id="stay-result" role="status" aria-live="polite"></p><button class="button button-primary" type="submit" disabled><span data-vp="20">Request stay on WhatsApp</span></button></form></section>
+      
 <section class="section intro" id="stay">
         <div class="section-heading">
           <p class="eyebrow">The stay</p>
@@ -340,41 +298,7 @@ html{touch-action:manipulation}.vt{background:#171b18;color:#f7f5ef;padding:clam
         </div>
       </section>
 
-      <section class="section feature-grid" aria-label="Villa features">
-        <article class="feature-large">
-          <img
-            src="assets/images/villa-pool-day.jpeg"
-            alt="Villa Lavanda exterior beside the pool"
-            loading="lazy"
-          />
-          <div>
-            <span>Architecture</span>
-            <h3>A warm timber villa framed by glass, stone, and mountain air.</h3>
-          </div>
-        </article>
-        <article class="feature-small">
-          <img
-            src="assets/images/pool-view-day.jpeg"
-            alt="Pool with mountain and city views at Villa Lavanda"
-            loading="lazy"
-          />
-          <div>
-            <span>Pool</span>
-            <h3>Clear blue water with open views across the valley.</h3>
-          </div>
-        </article>
-        <article class="feature-small">
-          <img
-            src="assets/images/bedroom-double.jpeg"
-            alt="Double bedroom with timber ceiling at Villa Lavanda"
-            loading="lazy"
-          />
-          <div>
-            <span>Rest</span>
-            <h3>Bedrooms prepared with hotel-level care.</h3>
-          </div>
-        </article>
-      </section>
+      
 
       <section class="section gallery-section" id="gallery">
         <div class="section-heading centered">
@@ -654,28 +578,13 @@ html{touch-action:manipulation}.vt{background:#171b18;color:#f7f5ef;padding:clam
       </div>
     </div>
 
-    <section class="offer-popup" data-offer-popup hidden aria-labelledby="offer-popup-title" aria-modal="true" role="dialog">
-      <div class="offer-popup-backdrop" data-offer-close></div>
-      <div class="offer-popup-panel">
-        <button class="offer-popup-close" type="button" data-offer-close aria-label="Close offer">&times;</button>
-        <img src="assets/images/villa-pool-day.jpeg" alt="Villa Lavanda private pool" />
-        <div class="offer-popup-content">
-          <span class="offer-badge" data-i18n="offer.badge">Limited villa offer · events from €350</span>
-          <h2 id="offer-popup-title" data-i18n="offer.title">Make your special moments unforgettable.</h2>
-          <p data-i18n="offer.copy">Celebrate birthdays, bride-to-be parties, romantic stays, and quiet weekend escapes at Villa Lavanda.</p>
-          <div class="offer-popup-actions">
-            <a class="button button-primary" href="#contact" data-offer-close data-i18n="offer.cta">Ask about this offer</a>
-            <button class="button button-outline" type="button" data-offer-share data-i18n="offer.share">Share</button>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="script.js?v=pricing3"></script>
+    <script src="script.js?v=polish4"></script>
   <style>.vp{width:min(100% - 32px,1160px);margin-inline:auto;box-sizing:border-box}.vp *{box-sizing:border-box}.vp .vp-cards article{min-width:0}.vp .vp-photo{display:block;aspect-ratio:16/10;height:auto;max-height:220px}.vp article>div{display:flex;flex-direction:column;gap:8px}.vp .vp-price{margin-top:auto;padding-top:14px;line-height:1.2}.vp .vp-fields input,.vp .vp-fields select{font-size:16px;min-height:48px}.vp .vp-holiday h3,.vp .vp-holiday p{color:inherit}.vp #stay-result{margin:0;line-height:1.5}.vp form button{width:100%;white-space:normal}.vp .vp-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:760px){.vp{width:calc(100% - 28px);padding-inline:0}.vp .vp-cards{gap:12px}.vp article>div{padding:18px}.vp .vp-holiday{padding:20px}.vp .vp-rates strong{font-size:1.2rem}}</style><script>;(() => {
  const form=document.getElementById("stay-quote"); if(!form)return;
  const output=document.getElementById("stay-result"), button=form.querySelector("button");
@@ -702,5 +611,5 @@ html{touch-action:manipulation}.vt{background:#171b18;color:#f7f5ef;padding:clam
  form.addEventListener("submit",e=>{e.preventDefault();quote();if(message)window.location.href="https://wa.me/38975406404?text="+encodeURIComponent(message);});
  const status=document.querySelector("[data-calendar-sync-status]");if(status)new MutationObserver(quote).observe(status,{childList:true,subtree:true,characterData:true});
  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]}); localize(); form.querySelector("[name=arrival]").min=localToday(); fetch("/api/airbnb-calendar",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(ics=>{if(!ics.includes("BEGIN:VCALENDAR"))throw Error();for(const event of ics.replace(/\r?\n[ \t]/g,"").split("BEGIN:VEVENT").slice(1)){const a=event.match(/DTSTART(?:;[^:\r\n]*)?:(\d{8})/),b=event.match(/DTEND(?:;[^:\r\n]*)?:(\d{8})/);if(!a||!b)continue;const parse=v=>new Date(+v.slice(0,4),+v.slice(4,6)-1,+v.slice(6,8),12);for(let d=parse(a[1]),end=parse(b[1]),i=0;d<end&&i<10000;d=nextDay(d,1),i++)blockedDates[dateKey(d)]="booked";}syncState="synced";quote();}).catch(()=>{syncState="failed";quote();});
-})();</script><script>(()=>{const root=document.querySelector(".vt");if(!root)return;const dict={en:["Tetovo · Private retreat","Book now","‹ Overview","The virtual tour","Explore your stay.","Tap a point on the villa or choose a space below. Swipe through the photographs to see more.","Real photographs of Villa Lavanda.","Pool","Hot tub","Terrace","Interiors","Bedrooms","Bathrooms","Loading photo…","Photo unavailable. Try the next photo."],sq:["Tetovë · Pushim privat","Rezervo tani","‹ Pamja e përgjithshme","Turi virtual","Eksploroni vilën.","Prekni një pikë në vilë ose zgjidhni një hapësirë më poshtë. Rrëshqitni për më shumë fotografi.","Fotografi reale të Villa Lavanda.","Pishina","Xhakuzi","Tarraca","Brendësia","Dhomat e gjumit","Banjat","Duke ngarkuar fotografinë…","Fotografia nuk është e disponueshme. Provoni tjetrën."],mk:["Тетово · Приватен одмор","Резервирајте","‹ Преглед","Виртуелна тура","Истражете ја вилата.","Допрете точка на вилата или изберете простор подолу. Повлечете за повеќе фотографии.","Вистински фотографии од Villa Lavanda.","Базен","Џакузи","Тераса","Ентериер","Спални соби","Бањи","Се вчитува фотографијата…","Фотографијата не е достапна. Пробајте ја следната."]};function update(){const t=dict[document.documentElement.lang]||dict.en;[".vt-head .vt-kicker",".vt-book",".vt-back",".vt-side .vt-kicker",".vt-side h2",".vt-side h2 + p",".vt-note"].forEach((sel,i)=>{const e=root.querySelector(sel);if(e&&e.textContent!==t[i])e.textContent=t[i]});root.querySelectorAll("[data-area]").forEach(e=>{const v=t[7+Number(e.dataset.area)];e.setAttribute("aria-label",v);const label=e.querySelector("span")||e;if(label.textContent!==v)label.textContent=v});const title=root.querySelector(".vt-panel h2"),active=root.querySelector('.vt-foot [aria-pressed="true"]');if(active&&title.textContent!==t[7+Number(active.dataset.area)])title.textContent=t[7+Number(active.dataset.area)];const status=root.querySelector(".vt-status");for(let i=13;i<=14;i++)if(Object.values(dict).some(a=>a[i]===status.textContent)&&status.textContent!==t[i])status.textContent=t[i];}new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});new MutationObserver(update).observe(root,{childList:true,subtree:true});update();})();</script></body>
+})();</script><script>(()=>{const root=document.querySelector(".vt");if(!root)return;const dict={en:["Tetovo · Private retreat","Book now","‹ Overview","The virtual tour","Explore your stay.","Tap a point on the villa or choose a space below. Swipe through the photographs to see more.","Real photographs of Villa Lavanda.","Pool","Hot tub","Terrace","Interiors","Bedrooms","Bathrooms","Loading photo…","Photo unavailable. Try the next photo."],sq:["Tetovë · Pushim privat","Rezervo tani","‹ Pamja e përgjithshme","Turi virtual","Eksploroni vilën.","Prekni një pikë në vilë ose zgjidhni një hapësirë më poshtë. Rrëshqitni për më shumë fotografi.","Fotografi reale të Villa Lavanda.","Pishina","Xhakuzi","Tarraca","Brendësia","Dhomat e gjumit","Banjat","Duke ngarkuar fotografinë…","Fotografia nuk është e disponueshme. Provoni tjetrën."],mk:["Тетово · Приватен одмор","Резервирајте","‹ Преглед","Виртуелна тура","Истражете ја вилата.","Допрете точка на вилата или изберете простор подолу. Повлечете за повеќе фотографии.","Вистински фотографии од Villa Lavanda.","Базен","Џакузи","Тераса","Ентериер","Спални соби","Бањи","Се вчитува фотографијата…","Фотографијата не е достапна. Пробајте ја следната."]};function update(){const t=dict[document.documentElement.lang]||dict.en;[".vt-head .vt-kicker",".vt-book",".vt-back",".vt-side .vt-kicker",".vt-side h2",".vt-side h2 + p",".vt-note"].forEach((sel,i)=>{const e=root.querySelector(sel);if(e&&e.textContent!==t[i])e.textContent=t[i]});root.querySelectorAll("[data-area]").forEach(e=>{const v=t[7+Number(e.dataset.area)];e.setAttribute("aria-label",v);const label=e.querySelector("span")||e;if(label.textContent!==v)label.textContent=v});const title=root.querySelector(".vt-panel h2"),active=root.querySelector('.vt-foot [aria-pressed="true"]');if(active&&title.textContent!==t[7+Number(active.dataset.area)])title.textContent=t[7+Number(active.dataset.area)];const status=root.querySelector(".vt-status");for(let i=13;i<=14;i++)if(Object.values(dict).some(a=>a[i]===status.textContent)&&status.textContent!==t[i])status.textContent=t[i];}new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});new MutationObserver(update).observe(root,{childList:true,subtree:true});update();})();</script><style>.vt{scroll-margin-top:90px}#stay-pricing,#availability,#contact{scroll-margin-top:90px}.booking-strip{padding-block:24px}.vp .vp-cards article{box-shadow:0 8px 24px #23382b0b}.vp .vp-holiday{background:linear-gradient(120deg,#243a30,#344b3c)}.vp .vp-price{font-variant-numeric:tabular-nums}.vp .vp-fields label{font-weight:600}.vp .vp-fields input,.vp .vp-fields select{font-weight:400}.vp .vp-holiday .vp-kicker{color:#e6d5ad}</style></body>
 </html>
