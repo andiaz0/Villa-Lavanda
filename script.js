@@ -20,6 +20,7 @@ const villaConfig = {
       id: "exterior",
       titleKey: "gallery.exterior",
       items: [
+        {type:"image",src:"assets/images/villa-winter-original.jpeg",alt:"Villa Lavanda illuminated in the snow with private jacuzzi"},
         {
           type: "image",
           src: "assets/images/villa-aerial-brand.jpeg",
@@ -61,6 +62,15 @@ const villaConfig = {
           src: "assets/images/pool-night-detail.jpeg",
           alt: "Pool detail at night with warm lighting"
         }
+      ]
+    },
+    {
+      id: "jacuzzi",
+      titleKey: "gallery.jacuzzi",
+      items: [
+        {type:"image",src:"assets/images/villa-winter-original.jpeg",alt:"Private jacuzzi in winter at Villa Lavanda"},
+        {type:"image",src:"assets/images/hot-tub-day-valley.jpeg",alt:"Jacuzzi overlooking the valley"},
+        {type:"image",src:"assets/images/hot-tub-evening-purple.jpeg",alt:"Jacuzzi with purple lighting at night"}
       ]
     },
     {
@@ -291,13 +301,13 @@ const inlineTranslations = {
     "reviews.review.placeholder": "Tregoju mysafirëve të ardhshëm si ishte qëndrimi.",
     "reviews.post": "Posto vlerësimin",
     "policies.eyebrow": "Mirë të dihet",
-    "policies.title": "Rregulla të qarta para rezervimit.",
-    "policy.checkin.title": "Check-in",
-    "policy.checkin.copy": "Nga 12:00 deri në 1:00 AM. Ju lutemi konfirmoni kohën e ardhjes me hostin para arritjes.",
-    "policy.checkout.title": "Check-out",
-    "policy.checkout.copy": "Deri në 10:00 AM.",
+    "policies.title": "Para qëndrimit tuaj",
+    "policy.checkin.title": "Hyrja",
+    "policy.checkin.copy": "Nga ora 12:00 deri në 01:00 të natës. Ju lutemi konfirmoni orën e mbërritjes me pronarin.",
+    "policy.checkout.title": "Dalja",
+    "policy.checkout.copy": "Deri në orën 10:00 të mëngjesit.",
     "policy.rules.title": "Rregullat e shtëpisë",
-    "policy.rules.copy": "Festat lejohen, por muzika dhe zhurma duhet të përfundojnë në 12:00 të natës.",
+    "policy.rules.copy": "Festat lejohen. Muzika dhe zhurma duhet të përfundojnë deri në mesnatë.",
     "policy.cancel.title": "Anulimi",
     "policy.cancel.copy": "Mysafirët mund të anulojnë deri në 14 ditë para ardhjes.",
     "policy.availability.title": "Disponueshmëria",
@@ -431,13 +441,13 @@ const inlineTranslations = {
     "reviews.review.placeholder": "Кажете им на идните гости каков беше престојот.",
     "reviews.post": "Објави рецензија",
     "policies.eyebrow": "Добро е да се знае",
-    "policies.title": "Јасни очекувања пред резервација.",
-    "policy.checkin.title": "Check-in",
-    "policy.checkin.copy": "Од 12:00 до 1:00 AM. Ве молиме потврдете го времето на пристигнување со домаќинот.",
-    "policy.checkout.title": "Check-out",
-    "policy.checkout.copy": "До 10:00 AM.",
+    "policies.title": "Пред вашиот престој",
+    "policy.checkin.title": "Пријавување",
+    "policy.checkin.copy": "Од 12:00 до 01:00 по полноќ. Ве молиме потврдете го времето на пристигнување со домаќинот.",
+    "policy.checkout.title": "Одјавување",
+    "policy.checkout.copy": "До 10:00 наутро.",
     "policy.rules.title": "Куќни правила",
-    "policy.rules.copy": "Забави се дозволени, но музиката и бучавата мора да завршат до 12:00 навечер.",
+    "policy.rules.copy": "Забави се дозволени. Музиката и бучавата мора да завршат до полноќ.",
     "policy.cancel.title": "Откажување",
     "policy.cancel.copy": "Гостите можат да откажат до 14 дена пред пристигнување.",
     "policy.availability.title": "Достапност",
@@ -571,13 +581,13 @@ const inlineTranslations = {
     "reviews.review.placeholder": "Tell future guests what your stay was like.",
     "reviews.post": "Post review",
     "policies.eyebrow": "Good to know",
-    "policies.title": "Clear expectations before guests book.",
+    "policies.title": "Before your stay",
     "policy.checkin.title": "Check-in",
     "policy.checkin.copy": "From 12:00 to 1:00 AM. Please confirm arrival time with the host before you arrive.",
     "policy.checkout.title": "Check-out",
     "policy.checkout.copy": "By 10:00 AM.",
     "policy.rules.title": "House rules",
-    "policy.rules.copy": "Parties are allowed, but music and party noise must finish by 12:00 at night.",
+    "policy.rules.copy": "Parties are allowed. Music and party noise must end by midnight.",
     "policy.cancel.title": "Cancellation",
     "policy.cancel.copy": "Guests can cancel up to 14 days before arrival.",
     "policy.availability.title": "Availability",
@@ -836,18 +846,6 @@ const staticTextBindings = [
   [".review-form label:nth-child(2)", "reviews.rating", "label"],
   [".review-form label:nth-child(3)", "reviews.review", "label"],
   [".button-submit-review", "reviews.post"],
-  [".policies .eyebrow", "policies.eyebrow"],
-  [".policy-panel > div:first-child h2", "policies.title"],
-  [".policy-list article:nth-child(1) h3", "policy.checkin.title"],
-  [".policy-list article:nth-child(1) p", "policy.checkin.copy"],
-  [".policy-list article:nth-child(2) h3", "policy.checkout.title"],
-  [".policy-list article:nth-child(2) p", "policy.checkout.copy"],
-  [".policy-list article:nth-child(3) h3", "policy.rules.title"],
-  [".policy-list article:nth-child(3) p", "policy.rules.copy"],
-  [".policy-list article:nth-child(4) h3", "policy.cancel.title"],
-  [".policy-list article:nth-child(4) p", "policy.cancel.copy"],
-  [".policy-list article:nth-child(5) h3", "policy.availability.title"],
-  [".policy-list article:nth-child(5) p", "policy.availability.copy"],
   [".inquiry-copy .eyebrow", "contact.eyebrow"],
   [".inquiry-copy h2", "contact.title"],
   [".inquiry-copy > p:not(.eyebrow)", "contact.copy"],
@@ -1518,6 +1516,7 @@ const lightboxCounter = document.querySelector("[data-lightbox-counter]");
 const lightboxCaption = document.querySelector("[data-lightbox-caption]");
 let activeGalleryImageIndex = -1;
 let lightboxTouchStartX = 0;
+let lightboxReturnFocus = null;
 
 const getGalleryImages = () => Array.from(document.querySelectorAll("[data-gallery] .gallery-image-trigger img"));
 
@@ -1557,6 +1556,7 @@ const openLightbox = (image, index = -1) => {
   }
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
+  lightbox.querySelector("button[data-lightbox-close]")?.focus({preventScroll:true});
 };
 
 const closeLightbox = () => {
@@ -1569,6 +1569,7 @@ const closeLightbox = () => {
   activeGalleryImageIndex = -1;
   setLightboxNavigationVisible(false);
   document.body.style.overflow = "";
+  lightboxReturnFocus?.focus?.({preventScroll:true});
 };
 
 const announcementBar = document.querySelector("[data-announcement-bar]");
@@ -1619,12 +1620,11 @@ document.querySelector("[data-offer-share]")?.addEventListener("click", async ()
 });
 
 document.addEventListener("click", (event) => {
-  const image = event.target.closest("img");
-  if (!image || image.closest(".brand-mark") || image.closest("[data-lightbox]")) {
-    return;
-  }
-
-  const galleryTrigger = image.closest("[data-gallery-index]");
+  if (event.target.closest("#villa-tour")) return;
+  const galleryTrigger = event.target.closest("[data-gallery-index]");
+  const image = galleryTrigger?.querySelector("img") || event.target.closest("img");
+  if (!image || image.closest(".brand-mark") || image.closest("[data-lightbox]")) return;
+  lightboxReturnFocus = galleryTrigger || image;
   openLightbox(image, galleryTrigger ? Number(galleryTrigger.dataset.galleryIndex) : -1);
 });
 
