@@ -34,7 +34,7 @@
 .vhero .texture,.vhero .piece{position:absolute;inset:0;background-image:var(--photo);background-size:100% auto;background-position:center 50%;background-repeat:no-repeat}
 .vhero .texture{opacity:0;transform:scale(1.035);transition:opacity .65s ease,transform 1s ease;filter:none}
 .vhero .stage.complete .texture{opacity:1;transform:scale(1)}
-.vhero .stage.running .texture{animation:landscape 3.5s both}
+
 .vhero .piece{opacity:0;clip-path:var(--clip);transform-origin:var(--origin,50% 50%);filter:brightness(1.08) drop-shadow(0 12px 8px #000b);will-change:transform,opacity;backface-visibility:hidden}
 .vhero .stage.running .piece{animation:assemble var(--duration,1.12s) var(--delay) cubic-bezier(.19,.79,.18,1) both}
 .vhero .stage.complete .piece{opacity:0;will-change:auto}
@@ -170,7 +170,7 @@
 .vhero .stage{background:radial-gradient(ellipse at 50% 60%,#5b4079,#322344 50%,#1a1326 100%);perspective:1000px}
 .vhero .texture{filter:none!important;transform:none}
 .vhero .stage.complete .texture{opacity:1;transform:none}
-.vhero .stage.running .texture{animation:landscapeV2 3.25s both}
+
 .vhero .stage.running .piece{animation:assembleV2 1.05s var(--delay) cubic-bezier(.17,.8,.18,1) both;will-change:transform,opacity;filter:none}
 .vhero .grid{background-image:linear-gradient(#d7bef423 1px,transparent 1px),linear-gradient(90deg,#d7bef423 1px,transparent 1px)}
 .vhero .wireframe{stroke:#dfc8ff;filter:none}
@@ -346,4 +346,14 @@ body{background:#faf7fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-
  .policies .policy-list{grid-template-columns:minmax(0,1fr);gap:10px}
  .policies .policy-list article{padding:16px;grid-template-columns:40px minmax(0,1fr);gap:12px}
  .policies .policy-icon{width:40px;height:40px}
+}
+
+.vhero .stage .texture{transition:none}
+.vhero .stage.running .texture{animation:villaReveal 3.25s ease-in-out both}
+@keyframes villaReveal{
+  from{opacity:0;transform:scale(1.055)}
+  to{opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .vhero .stage.running .texture{animation:none;opacity:1}
 }
