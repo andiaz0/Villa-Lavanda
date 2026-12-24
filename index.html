@@ -472,6 +472,7 @@
         <p>Elegant private villa accommodation.</p>
       </div>
       <div class="footer-links">
+        <a href="/privacy.html#sq" data-privacy>Politika e privatësisë</a>
         <button type="button" id="ga-settings" aria-controls="ga-choice">Cookie settings</button>
         <a data-link="airbnb" href="#" target="_blank" rel="noopener">Airbnb</a>
         <a data-link="maps" href="#" target="_blank" rel="noopener">Google Maps</a>
@@ -485,7 +486,7 @@
       #ga-choice button {flex:1; border:1px solid #d7bdfa; border-radius:24px; background:#efe6fc; color:#28183c; min-height:42px; font:inherit; cursor:pointer}
     </style>
     <aside id="ga-choice" hidden aria-labelledby="ga-description">
-      <span id="ga-description"></span>
+      <span id="ga-description"></span> <a style="color:#ead8ff;text-decoration:underline" href="/privacy.html#sq" data-privacy>Politika e privatësisë</a>
       <div><button type="button" id="ga-no"></button><button type="button" id="ga-yes"></button></div>
     </aside>
     <script>
@@ -502,7 +503,13 @@
         en: ['Cookie settings', 'Allow Google Analytics cookies to help us understand how visitors use this website?', 'Decline', 'Accept']
       };
       function translate() {
-        const copy = labels[document.documentElement.lang] || labels.en;
+        const lang = document.documentElement.lang;
+        const copy = labels[lang] || labels.en;
+        const titles = {"en":"Privacy policy","sq":"Politika e privatësisë","mk":"Политика за приватност"};
+        document.querySelectorAll('[data-privacy]').forEach(link => {
+          link.textContent = titles[lang] || titles.en;
+          link.href = '/privacy.html#' + (titles[lang] ? lang : 'en');
+        });
         [settings, document.getElementById('ga-description'), no, yes].forEach((el,i) => el.textContent = copy[i]);
       }
       translate();
