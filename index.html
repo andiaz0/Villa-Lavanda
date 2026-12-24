@@ -472,10 +472,78 @@
         <p>Elegant private villa accommodation.</p>
       </div>
       <div class="footer-links">
+        <button type="button" id="ga-settings" aria-controls="ga-choice">Cookie settings</button>
         <a data-link="airbnb" href="#" target="_blank" rel="noopener">Airbnb</a>
         <a data-link="maps" href="#" target="_blank" rel="noopener">Google Maps</a>
       </div>
     </footer>
+    <style>
+      #ga-settings { color:inherit; background:none; border:0; padding:6px 0; font:inherit; text-decoration:underline; cursor:pointer }
+      #ga-choice { position:fixed; z-index:10000; left:16px; bottom:calc(16px + env(safe-area-inset-bottom)); width:min(360px,calc(100vw - 32px)); box-sizing:border-box; padding:18px; border-radius:18px; background:#261936; color:#fff; box-shadow:0 8px 36px #16092740; font:14px/1.5 system-ui,sans-serif }
+      #ga-choice[hidden]{display:none}
+      #ga-choice div {display:flex; gap:10px; margin-top:14px}
+      #ga-choice button {flex:1; border:1px solid #d7bdfa; border-radius:24px; background:#efe6fc; color:#28183c; min-height:42px; font:inherit; cursor:pointer}
+    </style>
+    <aside id="ga-choice" hidden aria-labelledby="ga-description">
+      <span id="ga-description"></span>
+      <div><button type="button" id="ga-no"></button><button type="button" id="ga-yes"></button></div>
+    </aside>
+    <script>
+    (() => {
+      const id = 'G-B2EYB614KS';
+      const key = 'villa.analytics.v1';
+      const panel = document.getElementById('ga-choice');
+      const settings = document.getElementById('ga-settings');
+      const yes = document.getElementById('ga-yes');
+      const no = document.getElementById('ga-no');
+      const labels = {
+        sq: ['Cilësimet e cookies', 'A pranoni cookies të Google Analytics për të na ndihmuar të kuptojmë si përdoret faqja?', 'Refuzoj', 'Pranoj'],
+        mk: ['Поставки за колачиња', 'Дали прифаќате колачиња од Google Analytics за да ни помогнете да разбереме како се користи страницата?', 'Одбиј', 'Прифати'],
+        en: ['Cookie settings', 'Allow Google Analytics cookies to help us understand how visitors use this website?', 'Decline', 'Accept']
+      };
+      function translate() {
+        const copy = labels[document.documentElement.lang] || labels.en;
+        [settings, document.getElementById('ga-description'), no, yes].forEach((el,i) => el.textContent = copy[i]);
+      }
+      translate();
+      new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+      let started = false;
+      function enable() {
+        window['ga-disable-' + id] = false;
+        if (started) return;
+        started = true;
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments)}
+        gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+        gtag('js',new Date());
+        gtag('config',id,{page_location:location.origin + location.pathname, allow_google_signals:false, allow_ad_personalization_signals:false});
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(tag);
+      }
+      function choose(value) {
+        try { localStorage.setItem(key,value); } catch {}
+        panel.hidden = true;
+        if (value === 'yes') enable();
+        else {
+          window['ga-disable-' + id] = true;
+          for (const name of ['_ga','_ga_' + id.slice(2)]) {
+            for (const domain of ['', '; Domain=villalavanda.casa']) {
+              document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+            }
+          }
+        }
+      }
+      settings.onclick = () => { panel.hidden = false; no.focus({preventScroll:true}); };
+      yes.onclick = () => choose('yes');
+      no.onclick = () => choose('no');
+      let saved;
+      try { saved = localStorage.getItem(key); } catch {}
+      if (saved === 'yes') enable();
+      else if (saved !== 'no') panel.hidden = false;
+    })();
+    </script>
 
     <div class="image-lightbox" data-lightbox hidden>
       <div class="lightbox-backdrop" data-lightbox-close></div>
