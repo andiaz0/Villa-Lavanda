@@ -162,5 +162,15 @@
   "amenity.fireplace.title": "Fireplace",
   "amenity.fireplace.copy": "Warm timber interiors and cosy evenings.",
   "gallery.jacuzzi": "Jacuzzi",
-  "pricing.checkDates": "Check dates"
+  "pricing.checkDates": "Check dates",
+  "faq.eyebrow": "Frequently asked questions",
+  "faq.title": "What should you know about your stay?",
+  "faq.guests.question": "How many guests can stay at Villa Lavanda?",
+  "faq.guests.answer": "The villa accommodates up to 6 overnight guests and has 2 bedrooms and 2 bathrooms.",
+  "faq.pool.question": "Does the villa have a private pool?",
+  "faq.pool.answer": "Yes, Villa Lavanda has a private pool and jacuzzi.",
+  "faq.booking.question": "How can I book?",
+  "faq.booking.answer": "Send a request through WhatsApp or book through Airbnb. Confirm dates and pricing with the host.",
+  "faq.times.question": "When are check-in and check-out?",
+  "faq.times.answer": "Check-in is from 12:00 PM to 1:00 AM; check-out is by 10:00 AM. Confirm your arrival time with the host."
 }

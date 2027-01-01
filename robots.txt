@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://villalavanda.casa/sitemap.xml
+Sitemap: https://www.villalavanda.casa/sitemap.xml

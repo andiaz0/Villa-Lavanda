@@ -162,5 +162,15 @@
   "amenity.fireplace.title": "Oxhak",
   "amenity.fireplace.copy": "Brendësi prej druri dhe mbrëmje të ngrohta.",
   "gallery.jacuzzi": "Xhakuzi",
-  "pricing.checkDates": "Kontrollo datat"
+  "pricing.checkDates": "Kontrollo datat",
+  "faq.eyebrow": "Pyetje të shpeshta",
+  "faq.title": "Çfarë duhet të dini për qëndrimin?",
+  "faq.guests.question": "Sa mysafirë mund të qëndrojnë në Villa Lavanda?",
+  "faq.guests.answer": "Vila akomodon deri në 6 mysafirë për qëndrim dhe ka 2 dhoma gjumi dhe 2 banjo.",
+  "faq.pool.question": "A ka vila pishinë private?",
+  "faq.pool.answer": "Po, Villa Lavanda ka pishinë private dhe xhakuzi.",
+  "faq.booking.question": "Si mund të rezervoj?",
+  "faq.booking.answer": "Mund të dërgoni kërkesë përmes WhatsApp ose të rezervoni përmes Airbnb. Konfirmoni datat dhe çmimin me mikpritësin.",
+  "faq.times.question": "Kur bëhet check-in dhe check-out?",
+  "faq.times.answer": "Check-in është nga ora 12:00 deri në 01:00; check-out është deri në orën 10:00. Konfirmoni orën e mbërritjes me mikpritësin."
 }
