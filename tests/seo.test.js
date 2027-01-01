@@ -17,6 +17,18 @@ test("public pages have descriptions and canonical sitemap entries", () => {
   assert.match(read("robots.txt"), /Sitemap: https:\/\/www\.villalavanda\.casa\/sitemap\.xml/);
 });
 
+test("privacy page has one localized heading and page metadata", () => {
+  const html = read("privacy.html");
+  assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1);
+  assert.match(html, /getElementById\('policy-title'\)\.textContent=labels\[lang\]\[0\]/);
+  for (const property of ["og:title", "og:description", "og:url", "og:image"]) assert.ok(html.includes(`property="${property}"`));
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema["@type"], "WebPage");
+  assert.equal(schema.url, "https://www.villalavanda.casa/privacy.html");
+  assert.match(html, /href="\/#gallery"/);
+  assert.match(html, /href="\/#availability"/);
+});
+
 test("structured data contains business information and visible FAQ answers", () => {
   const html = read("index.html");
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
